@@ -56,6 +56,8 @@
   --c-bebe:#E8DEFA;
   --c-hogar:#DAEDF9;
   --c-otro:#F9E7EF;
+  --c-panaderia:var(--c-despensa); --c-abarrotes:var(--c-despensa); --c-condimento:var(--c-fruta); --c-bebida:var(--c-hogar);
+  --c-dulce:var(--c-carne); --c-limpieza:var(--c-hogar); --c-cuidado:var(--c-bebe); --c-mascota:var(--c-otro);
   --toast-bg:rgba(77,43,61,.94);
   --toast-ink:#FFF7FA;
   --scrim:rgba(60,28,46,.38);
@@ -462,6 +464,24 @@ a.ghost{display:block;text-align:center;text-decoration:none}
 .paso-row::before{counter-increment:q;content:counter(q);width:26px;height:26px;margin-top:10px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:800;font-size:.85rem}
 .ing-row .del,.paso-row .del{width:36px;height:36px}
 
+/* ---------- Íconos propios y secciones de la lista ---------- */
+svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex:none}
+.seccion{list-style:none;display:flex;flex-direction:column;gap:8px;border-radius:24px;transition:background-color .2s,box-shadow .2s,padding .2s}
+.sec-h{display:flex;align-items:center;gap:8px;margin:2px 4px 0}
+.sec-h h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.sec-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.sec-list{gap:8px}
+.seccion.destino{background:var(--accent-soft);box-shadow:0 0 0 2px var(--g1);padding:8px}
+.grip{width:30px;height:40px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;touch-action:none;cursor:grab;flex:none;opacity:.65;padding:0}
+.grip svg{width:18px;height:18px}
+.grip:active{cursor:grabbing}
+.item.arrastrando .row{opacity:.3}
+.fantasma{position:fixed;z-index:50;pointer-events:none;margin:0;animation:none!important;transition:none}
+.fantasma .row{box-shadow:var(--shadow);border-color:var(--g1)}
+.moviendo,.moviendo *{-webkit-user-select:none;user-select:none;cursor:grabbing}
+.item.recien .row{animation:resalta 1s ease}
+@keyframes resalta{0%{box-shadow:0 0 0 3px var(--g1)}100%{box-shadow:var(--shadow-sm)}}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -594,6 +614,11 @@ a.ghost{display:block;text-align:center;text-decoration:none}
       </div>
     </div>
 
+    <div class="group">
+      <label class="lbl" for="seccion">Sección</label>
+      <select id="seccion" class="inp"></select>
+    </div>
+
     <button class="add" type="submit" id="addBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       <span id="addTxt">Agregar a la lista</span>
@@ -610,7 +635,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
     <button type="button" id="limpiarEjemplos">Empezar mi lista</button>
   </div>
 
-  <div class="sec" id="secPend" hidden><h2>Por comprar</h2><span class="count" id="cPend">0</span><small>Desliza ← para quitar</small></div>
+  <div class="sec" id="secPend" hidden><h2>Por comprar</h2><span class="count" id="cPend">0</span><small>⠿ arrastra para cambiar de sección</small></div>
   <ul class="list" id="pendientes" aria-label="Por comprar"></ul>
   <div class="sec" id="tituloListos" hidden><h2>En la canasta</h2><span class="count" id="cListos">0</span></div>
   <ul class="list" id="listos" aria-label="Ya comprados"></ul>
@@ -746,82 +771,138 @@ a.ghost{display:block;text-align:center;text-decoration:none}
     return idx;
   }
 
-  /* ===== Diccionario de íconos: [categoría, medida sugerida, [[emoji, palabras, medida opcional]]] ===== */
+  /* ===== Diccionario de íconos: [sección, medida sugerida, [[ícono, palabras, medida opcional]]] =====
+     Un ícono que empieza con @ es un dibujo propio (para alimentos sin emoji, como beterraga o kion). */
   var GRUPOS = [
+    ["fruta","kg",[
+      ["🍎","manzana"],["🍌","platano|banana|guineo|platano de seda|bizcochito|platano isla|platano bellaco"],
+      ["🍊","naranja|mandarina|tangelo|toronja"],["🍋","limon|lima"],["🍇","uva|pasas"],
+      ["🍓","fresa|frutilla"],["🍉","sandia"],
+      ["🍈","melon|papaya|tuna|pitahaya|guanabana|carambola|membrillo|cocona|camu camu"],
+      ["@granadilla","granadilla"],["@maracuya","maracuya|parchita"],["@aguaymanto","aguaymanto"],
+      ["@lucuma","lucuma"],["@chirimoya","chirimoya"],
+      ["🍍","pina"],["🥭","mango"],["🍐","pera"],["🍑","durazno|melocoton|nectarin|ciruela"],
+      ["🍒","cereza|guinda"],["🥝","kiwi"],["🥥","coco"],["🥑","palta|aguacate"],["🫐","arandano|mora|frambuesa"]
+    ]],
+    ["verdura","kg",[
+      ["🍅","tomate"],["🥔","papa|patata|papa amarilla|papa blanca|papa huayro|papa canchan|oca|mashua"],
+      ["@olluco","olluco|ulluco"],["@yuca","yuca|mandioca"],
+      ["🍠","camote|nabo"],["@beterraga","betarraga|beterraga|remolacha"],["@rabanito","rabanito|rabano"],
+      ["@maca","maca"],
+      ["🥕","zanahoria"],["🌽","choclo|maiz|mote|maiz morado"],["🥦","brocoli|coliflor"],
+      ["🥬","lechuga|col|repollo|kale|lechuga americana"],["@espinaca","espinaca|acelga"],
+      ["@vainita","vainita|vainitas|frijolito chino"],["@arveja","arveja|holantao|haba verde"],
+      ["🥒","pepino|zapallito|calabacin"],["🌶️","aji|rocoto|aji amarillo|aji limo|aji charapita"],
+      ["🫑","pimiento|pimenton"],["🧅","cebolla|cebolla roja|cebolla china"],["@poro","poro|puerro"],
+      ["🧄","ajo"],["@kion","kion|jengibre|gengibre|curcuma|palillo fresco"],
+      ["🍄","champinon|hongo|seta"],["🍆","berenjena"],
+      ["@apio","apio"],["@hierbas","culantro|cilantro|perejil|hierbabuena|albahaca|huacatay|menta|muna|chincho"],
+      ["🎃","zapallo|calabaza|loche"]
+    ]],
+    ["carne","kg",[
+      ["🍗","pollo|pechuga|pierna de pollo|alita|encuentro|muslo|gallina"],
+      ["🥩","carne|res|bistec|lomo|asado|carne molida|osobuco|churrasco|cordero|higado|sangrecita|mondongo|cabrito|alpaca"],
+      ["🍖","cerdo|chancho|costilla|chuleta|jamon|jamonada|mortadela|pavita|cuy"],
+      ["🥓","tocino|panceta"],["🌭","salchicha|hot dog|hotdog|chorizo|hot dogs"],
+      ["🐟","pescado|bonito|jurel|trucha|tilapia|caballa|perico|merluza|salmon|cojinova|lenguado|atun|filete|anchoveta|corvina"],
+      ["🦐","camaron|langostino"],["🦑","calamar|pota"],["🐙","pulpo"],["🦃","pavo"],
+      ["🍔","hamburguesa"],["🦀","cangrejo"],["🦪","choro|concha|mariscos|conchas negras"]
+    ]],
+    ["lacteo","u",[
+      ["🥛","leche|leche evaporada|leche fresca|leche en lata|leche condensada|yogurt|yogur|crema de leche|leche de almendras|leche de soya"],
+      ["🧀","queso|queso fresco|parmesano|mozzarella|requeson|queso andino"],["🧈","mantequilla|margarina"],
+      ["🥚","huevo|docena de huevos|huevos de codorniz"]
+    ]],
+    ["panaderia","u",[
+      ["🍞","pan|pan frances|pan de molde|pan integral|tostada|chancay|ciabatta|pan yema|pan de yema|pan ciabatta","s"],
+      ["🥖","baguette|pan baguette"],["🥐","croissant|cachito|empanada|cuernito"],
+      ["🍰","torta|keke|queque|pastel|paneton|bizcocho|cupcake|alfajor de maicena"]
+    ]],
+    ["abarrotes","u",[
+      ["🍚","arroz","kg"],["🍝","fideo|tallarin|spaghetti|espagueti|pasta|macarron|cabello de angel|canelones|lasagna|corbata|tornillo"],
+      ["🌾","harina|quinua|trigo|kiwicha|maicena|chuno|semola|cebada|linaza|chia|polenta","kg"],
+      ["@maca","harina de maca|maca en polvo|maca gelatinizada"],
+      ["🫘","frejol|frijol|lenteja|garbanzo|pallar|haba|menestra|frejol canario","kg"],
+      ["🥣","avena|cereal|granola|hojuelas|quaker"],
+      ["🍬","azucar|azucar rubia|stevia|chancaca","kg"],
+      ["🫒","aceite|aceituna|aceite de oliva|manteca"],
+      ["🥫","lata|conserva|atun en lata|enlatado|pure de tomate|tuco|filete de atun|duraznos en almibar"],
+      ["🍯","miel|mermelada|manjar|manjarblanco|algarrobina"],["☕","cafe|nescafe"],
+      ["🍵","te|infusion|manzanilla|anis|emoliente|hierba luisa"],
+      ["🍜","sopa|ramen|sopa instantanea|sopa de sobre"],["🌮","tortilla|taco"],["🥟","wantan|wonton"]
+    ]],
+    ["condimento","u",[
+      ["🧂","sal|pimienta|comino|sazonador|canela|clavo de olor|condimento|caldo|cubito|palillo|ajinomoto|glutamato|pimenton molido|aji panca molido|aji amarillo molido|ajo molido|achiote|nuez moscada|bicarbonato|polvo de hornear|levadura|vainilla|esencia de vainilla"],
+      ["🌿","oregano|laurel|romero|tomillo|hierbas finas"],
+      ["🍶","vinagre|sillao|salsa de soya|salsa de ostion|salsa inglesa"],
+      ["🥫","salsa|ketchup|mayonesa|mostaza|salsa de tomate|aji en salsa|crema de huancaina|ocopa"]
+    ]],
+    ["bebida","u",[
+      ["💧","agua|agua mineral|bidon|agua de mesa"],
+      ["🥤","gaseosa|soda|inca kola|coca cola|refresco|chicha|chicha morada|bebida|energizante|rehidratante"],
+      ["🧃","jugo|nectar|frugos|cifrut"],["🍺","cerveza|chela"],["🍷","vino|pisco|ron|whisky"],["🧊","hielo"]
+    ]],
+    ["dulce","u",[
+      ["🍪","galleta|wafer|alfajor|chomp"],["🍫","chocolate|cocoa|cacao|chocolatada|sublime|princesa"],
+      ["🍬","caramelo|dulce|chupetin|gomita|marshmallow|chicle"],
+      ["🍮","gelatina|flan|mazamorra|mazamorra morada|pudin|arroz con leche|arroz zambito"],
+      ["🍦","helado|paleta helada"],["🥜","mani|cacahuate"],["🌰","nuez|nueces|almendra|castana|pecana|pasas y nueces"],
+      ["🍕","pizza"],["🍟","papas fritas|papitas|piqueo|snack|chifles|camotitos"],["🍿","canchita|popcorn|palomitas|cancha"]
+    ]],
     ["bebe","u",[
       ["🍼","leche de formula|formula|formula infantil|leche maternizada|biberon|mamadera|chupon|tetina"],
       ["👶","panal|panalito|pull ups"],
       ["🧻","toallita|toallitas humedas|panito|panitos humedos"],
       ["🥣","papilla|compota|colado|cereal de bebe|pure de bebe"],
-      ["🧴","crema de bebe|aceite de bebe|shampoo de bebe|colonia de bebe|talco de bebe|crema antipanalitis"],
+      ["🧴","crema de bebe|aceite de bebe|shampoo de bebe|colonia de bebe|talco de bebe|crema antipanalitis|jabon de bebe"],
       ["🎀","babero|ropita|body|medias|lazo|vincha|ganchitos"]
     ]],
-    ["fruta","kg",[
-      ["🍎","manzana"],["🍌","platano|banana|guineo|platano de seda|bizcochito"],
-      ["🍊","naranja|mandarina|tangelo|toronja"],["🍋","limon"],["🍇","uva|pasas"],
-      ["🍓","fresa|frutilla"],["🍉","sandia"],
-      ["🍈","melon|papaya|granadilla|maracuya|tuna|pitahaya|lucuma|chirimoya|guanabana|aguaymanto|carambola|membrillo"],
-      ["🍍","pina"],["🥭","mango"],["🍐","pera"],["🍑","durazno|melocoton|nectarin|ciruela"],
-      ["🍒","cereza|guinda"],["🥝","kiwi"],["🥥","coco"],["🥑","palta|aguacate"],["🫐","arandano|mora"]
-    ]],
-    ["verdura","kg",[
-      ["🍅","tomate"],["🥔","papa|patata|olluco|yuca|oca"],["🍠","camote|betarraga|beterraga|nabo|rabanito"],
-      ["🥕","zanahoria"],["🌽","choclo|maiz|mote"],["🥦","brocoli|coliflor"],
-      ["🥬","lechuga|espinaca|acelga|col|repollo|kale|vainita|arveja|holantao"],
-      ["🥒","pepino|zapallito|calabacin"],["🌶️","aji|rocoto|aji amarillo|aji panca|aji limo"],
-      ["🫑","pimiento|pimenton"],["🧅","cebolla|cebolla china|poro|puerro"],["🧄","ajo|kion|jengibre"],
-      ["🍄","champinon|hongo|seta"],["🍆","berenjena"],
-      ["🌿","culantro|cilantro|perejil|hierbabuena|albahaca|apio|huacatay|oregano|romero|menta|muna"],
-      ["🎃","zapallo|calabaza"]
-    ]],
-    ["carne","kg",[
-      ["🍗","pollo|pechuga|pierna de pollo|alita|encuentro|muslo|gallina"],
-      ["🥩","carne|res|bistec|lomo|asado|carne molida|osobuco|churrasco|cordero|higado|sangrecita"],
-      ["🍖","cerdo|chancho|costilla|chuleta|jamon|jamonada|mortadela|pavita"],
-      ["🥓","tocino|panceta"],["🌭","salchicha|hot dog|hotdog|chorizo"],
-      ["🐟","pescado|bonito|jurel|trucha|tilapia|caballa|perico|merluza|salmon|cojinova|lenguado|atun|filete"],
-      ["🦐","camaron|langostino"],["🦑","calamar|pota"],["🐙","pulpo"],["🦃","pavo"],
-      ["🍔","hamburguesa"],["🦀","cangrejo"],["🦪","choro|concha|mariscos"]
-    ]],
-    ["lacteo","u",[
-      ["🥛","leche|leche evaporada|leche fresca|leche en lata|leche condensada|yogurt|yogur|crema de leche"],
-      ["🧀","queso|queso fresco|parmesano|mozzarella|requeson"],["🧈","mantequilla|margarina"],
-      ["🥚","huevo|docena de huevos"],["🍦","helado"]
-    ]],
-    ["despensa","u",[
-      ["🍞","pan|pan frances|pan de molde|pan integral|tostada|chancay|ciabatta","s"],
-      ["🥖","baguette"],["🥐","croissant|cachito|empanada"],["🍪","galleta|wafer|alfajor"],
-      ["🍰","torta|keke|queque|pastel|paneton|bizcocho|cupcake"],
-      ["🍮","gelatina|flan|mazamorra|mazamorra morada|pudin|arroz con leche"],
-      ["🍚","arroz","kg"],["🍝","fideo|tallarin|spaghetti|espagueti|pasta|macarron|cabello de angel|canelones|lasagna"],
-      ["🌾","harina|quinua|trigo|kiwicha|maicena|chuno|semola","kg"],
-      ["🫘","frejol|frijol|lenteja|garbanzo|pallar|haba|menestra","kg"],
-      ["🥣","avena|cereal|granola|hojuelas"],
-      ["🧂","sal|pimienta|comino|sazonador|canela|clavo de olor|condimento|caldo|cubito|palillo"],
-      ["🍬","azucar|caramelo|dulce|chupetin|gomita|stevia","kg"],
-      ["🫒","aceite|aceituna|aceite de oliva"],["🍶","vinagre|sillao|salsa de soya"],
-      ["🥫","salsa|ketchup|mayonesa|mostaza|lata|conserva|atun en lata|enlatado|pure de tomate|tuco"],
-      ["🍯","miel|mermelada|manjar|manjarblanco|algarrobina"],
-      ["🍫","chocolate|cocoa|cacao|chocolatada"],["☕","cafe"],
-      ["🍵","te|infusion|manzanilla|anis|emoliente"],["💧","agua|agua mineral|bidon"],
-      ["🥤","gaseosa|soda|inca kola|coca cola|refresco|chicha|chicha morada"],
-      ["🧃","jugo|nectar"],["🍺","cerveza|chela"],["🍷","vino|pisco"],
-      ["🥜","mani|cacahuate"],["🌰","nuez|nueces|almendra|castana|pecana"],["🍕","pizza"],
-      ["🍟","papas fritas|papitas|piqueo|snack"],["🍿","canchita|popcorn|palomitas"],
-      ["🧊","hielo"],["🍜","sopa|ramen|sopa instantanea"],["🌮","tortilla|taco"],["🥟","wantan|wonton"]
-    ]],
-    ["hogar","u",[
+    ["limpieza","u",[
       ["🧻","papel higienico|papel toalla|toalla de papel|servilleta|panuelo|papel"],
-      ["🧼","jabon|detergente|lejia|lavavajilla|suavizante|limpiador|desinfectante|cloro|quitamanchas"],
-      ["🧽","esponja|virulana|trapo|secador"],["🧹","escoba|recogedor|trapeador"],
-      ["🛍️","bolsa|bolsas de basura"],["🪥","pasta dental|cepillo|cepillo de dientes|hilo dental|enjuague bucal"],
-      ["🧴","shampoo|champu|acondicionador|crema|bloqueador|desodorante|colonia|talco|alcohol|gel|locion"],
-      ["💊","medicina|pastilla|paracetamol|ibuprofeno|vitamina|jarabe|remedio"],
-      ["🩹","curita|venda|gasa|algodon"],["🔋","pila|bateria"],["💡","foco"],["🕯️","vela"],
-      ["🐱","gato|michi|arena para gato|comida de gato"],["🐶","perro|comida de perro"]
+      ["🧼","jabon|detergente|lejia|lavavajilla|suavizante|limpiador|desinfectante|cloro|quitamanchas|jabon de ropa|lavaplatos|ambientador"],
+      ["🧽","esponja|virulana|trapo|secador|franela"],["🧹","escoba|recogedor|trapeador|mopa"],
+      ["🛍️","bolsa|bolsas de basura"],["🔋","pila|bateria"],["💡","foco"],["🕯️","vela"],["🧤","guantes"]
+    ]],
+    ["cuidado","u",[
+      ["🪥","pasta dental|cepillo|cepillo de dientes|hilo dental|enjuague bucal"],
+      ["🧴","shampoo|champu|acondicionador|crema|bloqueador|desodorante|colonia|talco|alcohol|gel|locion|repelente"],
+      ["🪒","afeitadora|rasuradora|gillette|prestobarba"],["🩲","toalla higienica|toallas higienicas|protector diario"],
+      ["💊","medicina|pastilla|paracetamol|ibuprofeno|vitamina|jarabe|remedio|suero"],
+      ["🩹","curita|venda|gasa|algodon|termometro"]
+    ]],
+    ["mascota","u",[
+      ["🐱","gato|michi|arena para gato|comida de gato|arena sanitaria"],["🐶","perro|comida de perro|croquetas"]
     ]]
   ];
-  var OTRO = { emoji:"🛍️", cat:"otro", unit:null };
+  /* Secciones de la lista, en el orden de un recorrido por el mercado */
+  var SECCIONES = [
+    ["fruta","Frutas","🍎"],["verdura","Verduras","🥬"],["carne","Carnes y pescados","🍗"],["lacteo","Lácteos y huevos","🥛"],
+    ["panaderia","Panadería","🍞"],["abarrotes","Abarrotes","🍚"],["condimento","Condimentos y salsas","🧂"],
+    ["bebida","Bebidas","🥤"],["dulce","Snacks y dulces","🍪"],["bebe","Bebé","🍼"],["limpieza","Limpieza","🧽"],
+    ["cuidado","Cuidado personal y salud","🧴"],["mascota","Mascotas","🐾"],["otro","Otros","🛍️"]
+  ];
+  var SECCION = {}; SECCIONES.forEach(function(s, i){ SECCION[s[0]] = { k:s[0], n:s[1], e:s[2], i:i }; });
+  var DIBUJOS = {
+    beterraga:{ txt:"🍠", svg:"<path d=\"M24 22c-2-6-7-9-11-9 0 5 4 9 11 9z\" fill=\"#5DBB72\"/><path d=\"M24 22c2-7 6-11 11-11 0 6-4 11-11 11z\" fill=\"#4CA864\"/><path d=\"M24 22V8\" stroke=\"#C43B66\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M24 8c-3 2-4 6-2 10 3-1 4-6 2-10z\" fill=\"#6CC27C\"/><path d=\"M24 21c7 0 11 5 11 11s-5 10-11 11c-6-1-11-5-11-11s4-11 11-11z\" fill=\"#B3265A\"/><path d=\"M24 43v4\" stroke=\"#B3265A\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M17.5 30c1-3 3.5-5 6.5-5\" stroke=\"#E0628E\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>" },
+    espinaca:{ txt:"🥬", svg:"<path d=\"M22 33c-8 0-13-6-13-13 3-1 7 0 10 3 3 3 4 7 3 10z\" fill=\"#2E8B57\"/><path d=\"M26 33c8 0 13-6 13-13-3-1-7 0-10 3-3 3-4 7-3 10z\" fill=\"#2E8B57\"/><path d=\"M24 31c-7-4-9-12-6-19 2-4 4-6 6-7 2 1 4 3 6 7 3 7 1 15-6 19z\" fill=\"#3FA061\"/><path d=\"M24 28V12M20 31l-6-6M28 31l6-6\" stroke=\"#A8E0B4\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M21 33l2 10M27 33l-2 10\" stroke=\"#3E8E52\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"18.5\" y=\"36\" width=\"11\" height=\"4.5\" rx=\"2.2\" fill=\"#F08AAE\"/>" },
+    kion:{ txt:"🧄", svg:"<path d=\"M25 19c0-3 1-5 3-6\" stroke=\"#8CC36A\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M8 31c-2-5 2-9 6-8 1-4 6-6 9-3 3-3 8-2 9 2 4 0 7 4 5 8 3 3 1 8-3 8-2 3-6 3-8 1-3 3-8 2-9-1-4 1-8-2-9-7z\" fill=\"#E3B26B\"/><path d=\"M16 26c2 2 2 5 0 7M26 22c2 2 2 5 0 7M33 30c1 2 0 4-2 5M20 36c2 0 4-1 5-3\" stroke=\"#B9823F\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/>" },
+    maca:{ txt:"🥔", svg:"<path d=\"M24 16c-1-4-4-7-8-7 0 4 3 7 8 7z\" fill=\"#6DBB76\"/><path d=\"M24 16c1-5 5-8 9-8 0 5-4 8-9 8z\" fill=\"#58A865\"/><path d=\"M24 16c8 0 13 6 13 13 0 7-6 11-13 11s-13-4-13-11c0-7 5-13 13-13z\" fill=\"#F2D98A\"/><ellipse cx=\"30\" cy=\"24\" rx=\"4.5\" ry=\"3.2\" fill=\"#B97AB3\" opacity=\".5\"/><path d=\"M15 31c2 4 6 6 10 6\" stroke=\"#D2B463\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M24 40c0 3-1 5-2 6\" stroke=\"#C9A85A\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/>" },
+    olluco:{ txt:"🥔", svg:"<ellipse cx=\"17.5\" cy=\"29\" rx=\"8.5\" ry=\"7.5\" fill=\"#F4D35E\"/><ellipse cx=\"31\" cy=\"27\" rx=\"9.5\" ry=\"8.5\" fill=\"#F7DC6F\"/><g fill=\"#E57CA0\"><circle cx=\"14\" cy=\"27\" r=\"1.7\"/><circle cx=\"19.5\" cy=\"32\" r=\"1.4\"/><circle cx=\"28.5\" cy=\"23.5\" r=\"1.8\"/><circle cx=\"34.5\" cy=\"30\" r=\"1.6\"/><circle cx=\"27\" cy=\"31\" r=\"1.3\"/><circle cx=\"36\" cy=\"24\" r=\"1.2\"/></g>" },
+    yuca:{ txt:"🥔", svg:"<path d=\"M7 31c6-9 20-15 32-12 2.5 1 2.5 4.5 0 5.5C29 29 19 34 10 34c-3 0-4-1-3-3z\" fill=\"#9C6B43\"/><ellipse cx=\"39.5\" cy=\"21.5\" rx=\"2.6\" ry=\"3.5\" fill=\"#FFF4DA\" transform=\"rotate(-20 39.5 21.5)\"/><path d=\"M15 29l3-3M22 26l3-3M29 23.5l2.5-2.5\" stroke=\"#7A5233\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>" },
+    apio:{ txt:"🌿", svg:"<path d=\"M17 43c0-10 1-18 3-26\" stroke=\"#A3DA82\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M31 43c0-10-1-18-3-26\" stroke=\"#A3DA82\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M24 44V15\" stroke=\"#86C766\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"18.5\" cy=\"13\" r=\"4.5\" fill=\"#4FA65A\"/><circle cx=\"29.5\" cy=\"13\" r=\"4.5\" fill=\"#4FA65A\"/><circle cx=\"24\" cy=\"9.5\" r=\"5\" fill=\"#5DB868\"/>" },
+    hierbas:{ txt:"🌿", svg:"<path d=\"M24 45V20M24 31l-8-9M24 27l8-9\" stroke=\"#4E9A57\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><g fill=\"#5FBF6B\"><circle cx=\"14\" cy=\"21\" r=\"4\"/><circle cx=\"18\" cy=\"16.5\" r=\"3.5\"/><circle cx=\"34\" cy=\"17\" r=\"4\"/><circle cx=\"30\" cy=\"13.5\" r=\"3.5\"/><circle cx=\"24\" cy=\"15\" r=\"4.5\"/><circle cx=\"20.5\" cy=\"10.5\" r=\"3.3\"/><circle cx=\"27.5\" cy=\"9.5\" r=\"3.3\"/></g>" },
+    vainita:{ txt:"🫛", svg:"<g stroke-linecap=\"round\" fill=\"none\"><path d=\"M9 15c8 6 18 14 28 26\" stroke=\"#5DB36A\" stroke-width=\"5\"/><path d=\"M7 23c10 4 18 10 24 20\" stroke=\"#4CA35A\" stroke-width=\"5\"/><path d=\"M15 9c8 6 16 14 22 23\" stroke=\"#6CC278\" stroke-width=\"5\"/></g>" },
+    arveja:{ txt:"🫛", svg:"<path d=\"M6 30c8-12 28-16 38-8-8 12-28 16-38 8z\" fill=\"#5FB86B\"/><g fill=\"#A6E08A\"><circle cx=\"16\" cy=\"27.5\" r=\"4\"/><circle cx=\"24.5\" cy=\"25.5\" r=\"4.2\"/><circle cx=\"33\" cy=\"24\" r=\"4\"/></g><path d=\"M44 22c1-3 0-5-2-6\" stroke=\"#4E9A57\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/>" },
+    poro:{ txt:"🧅", svg:"<path d=\"M10 39l14-14\" stroke=\"#EDE3C4\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M24 25l11-13\" stroke=\"#7CC46F\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M30 19l11-5M28 21l5-13\" stroke=\"#4FA65A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M8.5 41l-3 2M8.5 41l-1 4M8.5 41l-4-.5\" stroke=\"#C9B48A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>" },
+    rabanito:{ txt:"🍠", svg:"<path d=\"M24 19c-2-5-6-8-10-8 0 5 4 8 10 8z\" fill=\"#5DBB72\"/><path d=\"M24 19c1-6 5-10 10-10 0 6-4 10-10 10z\" fill=\"#4CA864\"/><circle cx=\"24\" cy=\"29\" r=\"10.5\" fill=\"#E2455F\"/><path d=\"M24 39.5c0 3 0 5-1 7\" stroke=\"#F1C9D1\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M17.5 26c1-3 3-4.5 5.5-4.5\" stroke=\"#F48A9C\" stroke-width=\"2.4\" stroke-linecap=\"round\" fill=\"none\"/>" },
+    granadilla:{ txt:"🍈", svg:"<path d=\"M24 14c0-4 2-7 5-8\" stroke=\"#6E8F3C\" stroke-width=\"2.4\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"24\" cy=\"27\" r=\"13\" fill=\"#F4A340\"/><g fill=\"#FCE2B0\"><circle cx=\"18\" cy=\"22\" r=\"1.3\"/><circle cx=\"29\" cy=\"21\" r=\"1.3\"/><circle cx=\"31.5\" cy=\"31\" r=\"1.3\"/><circle cx=\"19\" cy=\"32.5\" r=\"1.3\"/><circle cx=\"25\" cy=\"27\" r=\"1.3\"/><circle cx=\"24\" cy=\"36\" r=\"1.1\"/></g>" },
+    maracuya:{ txt:"🍈", svg:"<circle cx=\"24\" cy=\"25\" r=\"14\" fill=\"#F2CF3D\"/><circle cx=\"24\" cy=\"25\" r=\"11\" fill=\"#FFF1C2\"/><circle cx=\"24\" cy=\"25\" r=\"9\" fill=\"#F6A623\"/><g fill=\"#3B2A1E\"><circle cx=\"20\" cy=\"22\" r=\"1.4\"/><circle cx=\"27.5\" cy=\"21\" r=\"1.4\"/><circle cx=\"24\" cy=\"26\" r=\"1.4\"/><circle cx=\"19\" cy=\"28.5\" r=\"1.4\"/><circle cx=\"28.5\" cy=\"29\" r=\"1.4\"/></g>" },
+    aguaymanto:{ txt:"🍊", svg:"<path d=\"M24 9c-9 4-14 12-12 23 4-3 8-4 12-4s8 1 12 4c2-11-3-19-12-23z\" fill=\"#D9C38A\"/><path d=\"M24 9v19\" stroke=\"#BFA66A\" stroke-width=\"1.5\"/><circle cx=\"24\" cy=\"31\" r=\"9\" fill=\"#F59E1B\"/><circle cx=\"21\" cy=\"28\" r=\"2.3\" fill=\"#FFD28A\"/>" },
+    lucuma:{ txt:"🥭", svg:"<ellipse cx=\"24\" cy=\"26\" rx=\"12.5\" ry=\"15.5\" fill=\"#7A8F3E\"/><ellipse cx=\"24\" cy=\"26.5\" rx=\"10\" ry=\"13\" fill=\"#F2B33D\"/><ellipse cx=\"24\" cy=\"29\" rx=\"4.2\" ry=\"5.5\" fill=\"#5A3A22\"/><circle cx=\"22.5\" cy=\"27\" r=\"1.2\" fill=\"#8A6142\"/>" },
+    chirimoya:{ txt:"🍈", svg:"<path d=\"M24 11V6\" stroke=\"#6E5A3A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M24 42c-10-4-15-12-14-20 1-7 7-11 14-11s13 4 14 11c1 8-4 16-14 20z\" fill=\"#9CCB6B\"/><g fill=\"none\" stroke=\"#6FA04A\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M15 20c3 2 6 2 9 0 3 2 6 2 9 0\"/><path d=\"M13 28c3.5 2 7 2 11 0 4 2 7.5 2 11 0\"/><path d=\"M17 35c2.5 2 4.5 2 7 0 2.5 2 4.5 2 7 0\"/></g>" }
+  };
+  function dibujo(n){ return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">' + DIBUJOS[n].svg + '</svg>'; }
+  var OTRO = { emoji:"🛍️", txt:"🛍️", cat:"otro", unit:null };
 
   function norm(s){
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
@@ -832,9 +913,11 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   var ENTRADAS = [];
   GRUPOS.forEach(function(g){
     g[2].forEach(function(e){
+      var ic = e[0], txt = ic;
+      if (ic.charAt(0) === "@"){ txt = DIBUJOS[ic.slice(1)].txt; ic = dibujo(ic.slice(1)); }
       e[1].split("|").forEach(function(kw){
         kw = norm(kw);
-        ENTRADAS.push({ kw:kw, emoji:e[0], cat:g[0], unit:e[2] || g[1],
+        ENTRADAS.push({ kw:kw, emoji:ic, txt:txt, cat:g[0], unit:e[2] || g[1],
           re:new RegExp("(^| )" + escRe(kw) + "(s|es)?( |$)") });
       });
     });
@@ -908,6 +991,10 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   var form = $("form"), nombre = $("nombre"), preview = $("preview"), sel = $("cantidad"),
       menos = $("menos"), mas = $("mas"), seg = $("unidades"), hint = $("hint");
   var qtyIdx = IDX_UNO, unidad = "u", unidadTocada = false, editId = null, ultimoEmoji = "🛍️";
+  var selSec = $("seccion");
+  selSec.innerHTML = '<option value="">✨ Automática</option>' + SECCIONES.map(function(x){ return '<option value="' + x[0] + '">' + x[2] + " " + x[1] + '</option>'; }).join("");
+  /* Sección de un producto: la que elegiste a mano o la que corresponde a su nombre */
+  function seccionDe(it){ return it.sec && SECCION[it.sec] ? it.sec : iconoDe(it.name).cat; }
 
   var listaSel = null;
   function pintarCantidad(){
@@ -941,10 +1028,11 @@ a.ghost{display:block;text-align:center;text-decoration:none}
     var r = buscar(nombre.value, true), e = r ? r.e : OTRO;
     preview.style.background = "var(--c-" + e.cat + ")";
     if (e.emoji !== ultimoEmoji){
-      preview.textContent = e.emoji; ultimoEmoji = e.emoji;
+      preview.innerHTML = e.emoji; ultimoEmoji = e.emoji;
       preview.classList.remove("pop"); void preview.offsetWidth; preview.classList.add("pop");
     }
     if (r && r.exacto && !unidadTocada && r.e.unit && r.e.unit !== unidad && !(r.e.unit === "kg" && unidad === "g")) cambiarUnidad(r.e.unit);
+    selSec.options[0].textContent = "✨ Automática · " + SECCION[e.cat].n;
   }
 
   menos.addEventListener("click", function(){ if (qtyIdx > 0){ qtyIdx--; pintarCantidad(); } });
@@ -959,7 +1047,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   nombre.addEventListener("input", function(){ hint.hidden = true; pintarPreview(); });
 
   function resetForm(){
-    nombre.value = ""; qtyIdx = IDX_UNO; unidad = "u"; unidadTocada = false; editId = null;
+    nombre.value = ""; qtyIdx = IDX_UNO; unidad = "u"; unidadTocada = false; editId = null; selSec.value = "";
     form.classList.remove("editing"); $("addTxt").textContent = "Agregar a la lista";
     $("formTitle").textContent = "Nuevo producto"; $("cancelar").hidden = true;
     pintarCantidad(); pintarUnidad(); pintarPreview();
@@ -975,10 +1063,10 @@ a.ghost{display:block;text-align:center;text-decoration:none}
     if (state.examples){ state.items = []; state.examples = false; }
     var it = editId ? buscarItem(editId) : null;
     if (it && !it.del){
-      it.name = nm; it.qty = qtysDe(unidad)[qtyIdx]; it.unit = unidad; marcar(it);
+      it.name = nm; it.qty = qtysDe(unidad)[qtyIdx]; it.unit = unidad; it.sec = selSec.value || null; marcar(it);
       aviso("Cambios guardados");
     } else {
-      it = { id:uid(), name:nm, qty:qtysDe(unidad)[qtyIdx], unit:unidad, done:false, doneAt:0, at:Date.now(), del:false };
+      it = { id:uid(), name:nm, qty:qtysDe(unidad)[qtyIdx], unit:unidad, sec:selSec.value || null, done:false, doneAt:0, at:Date.now(), del:false };
       marcar(it); state.items.push(it);
     }
     cambio(); resetForm(); nombre.blur();
@@ -995,15 +1083,22 @@ a.ghost{display:block;text-align:center;text-decoration:none}
       '<button type="button" class="check" aria-pressed="' + it.done + '" aria-label="' + (it.done ? "Desmarcar " : "Marcar como comprado: ") + esc(it.name) + '">' + CHECK + '</button>' +
       '<div class="ic" style="background:var(--c-' + e.cat + ')" aria-hidden="true">' + e.emoji + '</div>' +
       '<button type="button" class="body" aria-label="Editar ' + esc(it.name) + '"><span class="nm">' + esc(it.name) + '</span><span class="qt">' + cantTxt(it.qty, it.unit) + '</span></button>' +
+      (it.done ? '' : '<button type="button" class="grip" aria-label="Arrastrar ' + esc(it.name) + ' a otra sección">' + GRIP + '</button>') +
       '<button type="button" class="del" aria-label="Quitar ' + esc(it.name) + '">' + EQUIS + '</button></div></li>';
   }
+  var GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
   var TACHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   var ANILLO = 314.16;
   function render(){
     var items = vivos();
     var pend = items.filter(function(x){ return !x.done; }).sort(function(a,b){ return b.at - a.at; });
     var list = items.filter(function(x){ return x.done; }).sort(function(a,b){ return (b.doneAt||0) - (a.doneAt||0); });
-    $("pendientes").innerHTML = pend.map(fila).join("");
+    $("pendientes").innerHTML = SECCIONES.map(function(x){
+      var xs = pend.filter(function(it){ return seccionDe(it) === x[0]; });
+      if (!xs.length) return "";
+      return '<li class="seccion" data-sec="' + x[0] + '"><div class="sec-h"><span class="sec-ic" style="background:var(--c-' + x[0] + ')" aria-hidden="true">' + x[2] + '</span>' +
+        '<h3>' + x[1] + '</h3><span class="count">' + xs.length + '</span></div><ul class="list sec-list">' + xs.map(fila).join("") + '</ul></li>';
+    }).join("");
     $("listos").innerHTML = list.map(fila).join("");
     var total = items.length, hechos = list.length, faltan = pend.length;
     $("secPend").hidden = faltan === 0; $("cPend").textContent = faltan;
@@ -1046,7 +1141,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
       if (sinMov.matches) borrar(it);
       else { li.classList.add("saliendo"); ignorarClick = Date.now(); setTimeout(function(){ borrar(it); }, 200); }
     } else if (ev.target.closest(".body")){
-      editId = it.id; nombre.value = it.name; unidad = it.unit; unidadTocada = true;
+      editId = it.id; nombre.value = it.name; unidad = it.unit; unidadTocada = true; selSec.value = it.sec && SECCION[it.sec] ? it.sec : "";
       var k = qtysDe(it.unit).indexOf(it.qty); qtyIdx = k >= 0 ? k : (it.unit === "g" ? masCercano(G_QTYS, it.qty) : IDX_UNO);
       form.classList.add("editing"); $("addTxt").textContent = "Guardar cambios";
       $("formTitle").textContent = "Editando producto"; $("cancelar").hidden = false;
@@ -1061,7 +1156,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   var arrastre = null, UMBRAL = 96;
   function inicioArrastre(ev){
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
-    var row = ev.target.closest(".row"); if (!row || ev.target.closest(".check,.del")) return;
+    var row = ev.target.closest(".row"); if (!row || ev.target.closest(".check,.del,.grip")) return;
     arrastre = { row:row, li:row.parentNode, x:ev.clientX, y:ev.clientY, dx:0, on:false, pid:ev.pointerId };
   }
   function moverArrastre(ev){
@@ -1125,6 +1220,61 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   }
   pintarTema();
 
+  /* ===== Arrastrar un producto a otra sección (desde el asa ⠿) ===== */
+  var mover = null;
+  function seccionBajo(x, y){
+    var el = document.elementFromPoint(x, y), sc = el && el.closest ? el.closest(".seccion") : null;
+    return sc && $("pendientes").contains(sc) ? sc : null;
+  }
+  function marcarDestino(){
+    var d = seccionBajo(mover.x, mover.y); if (!d || d === mover.destino) return;
+    if (mover.destino) mover.destino.classList.remove("destino");
+    mover.destino = d; if (d !== mover.origen) d.classList.add("destino");
+  }
+  function autoDesplazar(){
+    if (!mover) return;
+    var h = window.innerHeight, v = 0;
+    if (mover.y < 90) v = -Math.ceil((90 - mover.y) / 5); else if (mover.y > h - 140) v = Math.ceil((mover.y - (h - 140)) / 5);
+    if (v){ window.scrollBy(0, v); marcarDestino(); }
+    requestAnimationFrame(autoDesplazar);
+  }
+  $("pendientes").addEventListener("pointerdown", function(ev){
+    var g = ev.target.closest(".grip"); if (!g || mover) return;
+    ev.preventDefault();
+    var li = g.closest(".item"), r = li.getBoundingClientRect(), fan = li.cloneNode(true);
+    fan.classList.add("fantasma"); fan.setAttribute("aria-hidden", "true");
+    fan.style.left = r.left + "px"; fan.style.top = r.top + "px"; fan.style.width = r.width + "px";
+    document.body.appendChild(fan); li.classList.add("arrastrando"); document.body.classList.add("moviendo");
+    mover = { id:li.dataset.id, li:li, fan:fan, y0:ev.clientY, x:ev.clientX, y:ev.clientY, origen:li.closest(".seccion"), destino:li.closest(".seccion"), pid:ev.pointerId };
+    try { g.setPointerCapture(ev.pointerId); } catch(e) {}
+    try { navigator.vibrate && navigator.vibrate(10); } catch(e) {}
+    fan.style.transform = "scale(1.03) rotate(-1deg)";
+    requestAnimationFrame(autoDesplazar);
+  });
+  $("pendientes").addEventListener("pointermove", function(ev){
+    if (!mover || ev.pointerId !== mover.pid) return;
+    ev.preventDefault();
+    mover.x = ev.clientX; mover.y = ev.clientY;
+    mover.fan.style.transform = "translateY(" + (mover.y - mover.y0) + "px) scale(1.03) rotate(-1deg)";
+    marcarDestino();
+  });
+  function soltar(ev){
+    if (!mover || ev.pointerId !== mover.pid) return;
+    var m = mover; mover = null;
+    m.fan.remove(); m.li.classList.remove("arrastrando"); document.body.classList.remove("moviendo");
+    Array.prototype.forEach.call($("pendientes").querySelectorAll(".seccion.destino"), function(x){ x.classList.remove("destino"); });
+    ignorarClick = Date.now();
+    if (ev.type === "pointercancel" || !m.destino || m.destino === m.origen) return;
+    var it = buscarItem(m.id); if (!it) return;
+    var k = m.destino.dataset.sec, antes = it.sec || null;
+    it.sec = k; marcar(it); cambio();
+    var nuevo = document.querySelector('#pendientes .item[data-id="' + m.id + '"]'); if (nuevo) nuevo.classList.add("recien");
+    try { navigator.vibrate && navigator.vibrate(8); } catch(e) {}
+    aviso("Se movió a " + SECCION[k].n, function(){ var x = buscarItem(m.id); if (x){ x.sec = antes; marcar(x); cambio(); } });
+  }
+  $("pendientes").addEventListener("pointerup", soltar);
+  $("pendientes").addEventListener("pointercancel", soltar);
+
   /* Fecha de hoy bajo el título */
   function pintarFecha(){
     try {
@@ -1161,8 +1311,13 @@ a.ghost{display:block;text-align:center;text-decoration:none}
   function textoLista(){
     var v = vivos(), pend = v.filter(function(x){ return !x.done; }), list = v.filter(function(x){ return x.done; });
     var l = ["🧺 Mi Canastita"];
-    pend.forEach(function(x){ l.push("◻️ " + iconoDe(x.name).emoji + " " + x.name + " — " + cantTxt(x.qty, x.unit)); });
-    list.forEach(function(x){ l.push("✅ " + iconoDe(x.name).emoji + " " + x.name + " — " + cantTxt(x.qty, x.unit)); });
+    SECCIONES.forEach(function(sc){
+      var xs = pend.filter(function(x){ return seccionDe(x) === sc[0]; }); if (!xs.length) return;
+      l.push(""); l.push(sc[2] + " " + sc[1]);
+      xs.forEach(function(x){ l.push("◻️ " + iconoDe(x.name).txt + " " + x.name + " — " + cantTxt(x.qty, x.unit)); });
+    });
+    if (list.length){ l.push(""); l.push("✅ Ya en la canasta"); }
+    list.forEach(function(x){ l.push("✔️ " + iconoDe(x.name).txt + " " + x.name + " — " + cantTxt(x.qty, x.unit)); });
     return l.join("\n");
   }
   /* ===== Ventanas inferiores: abren y cierran con transición; el botón Atrás del celular las cierra ===== */
@@ -1832,7 +1987,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
     var sucios = state.items.filter(function(x){ return x.dirty; });
     var marcas = sucios.map(function(x){ return [x.id, x.upd]; });
     var envio = sucios.map(function(x){
-      return { id:x.id, name:x.name, qty:x.qty, unit:x.unit, done:!!x.done, doneAt:x.doneAt || 0, at:x.at, upd:x.upd, del:!!x.del };
+      return { id:x.id, name:x.name, qty:x.qty, unit:x.unit, sec:x.sec || null, done:!!x.done, doneAt:x.doneAt || 0, at:x.at, upd:x.upd, del:!!x.del };
     });
     (envio.length ? rpc("canastita_push", { p_code:code, p_items:envio }) : Promise.resolve(null))
     .then(function(){
@@ -1845,6 +2000,7 @@ a.ghost{display:block;text-align:center;text-decoration:none}
         maxS = Math.max(maxS, Number(r.srv));
         var rem = { id:r.id, name:r.name, qty:Number(r.qty), unit:r.unit, done:!!r.done, doneAt:Number(r.done_at),
                     at:Number(r.at), upd:Number(r.upd), del:!!r.del };
+        if (r.sec !== undefined) rem.sec = r.sec || null; else { var prev = buscarItem(r.id); if (prev) rem.sec = prev.sec || null; }
         var loc = buscarItem(r.id);
         if (!loc){ if (!rem.del){ state.items.push(rem); hubo = true; } }
         else if (rem.upd > loc.upd){ Object.assign(loc, rem); delete loc.dirty; hubo = true; }
