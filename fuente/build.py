@@ -70,8 +70,8 @@ manifest = {
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#FFF6F8",
-    "theme_color": "#FFF6F8",
+    "background_color": "#FFFAFB",
+    "theme_color": "#FFFAFB",
     "icons": [
         {"src": "icons/app-adaptable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
         {"src": "icons/app-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
@@ -82,7 +82,7 @@ manifest = {
 (OUT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 SW = """// Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v14';
+const CACHE = 'canastita-v15';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/app-192.png', './icons/app-512.png',
              './icons/app-adaptable-192.png', './icons/app-adaptable-512.png', './icons/app-apple-180.png', './icons/app-icono.svg'];
 
@@ -131,7 +131,7 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=0.9, viewport-fit=cover">
 <title>Mi Canastita</title>
 <meta name="description" content="Lista de compras simple con íconos que cambian según el producto.">
-<meta name="theme-color" content="#FFF6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFAFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#221A1F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app-icono.svg" type="image/svg+xml">

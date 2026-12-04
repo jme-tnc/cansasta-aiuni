@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=0.9, viewport-fit=cover">
 <title>Mi Canastita</title>
 <meta name="description" content="Lista de compras simple con íconos que cambian según el producto.">
-<meta name="theme-color" content="#FFF6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFAFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#221A1F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app-icono.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Mi Canastita">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.VERSION_APP = "canastita-v14";</script>
+<script>window.VERSION_APP = "canastita-v15";</script>
 <script>try{var t=localStorage.getItem("mi-canastita-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,46 +25,46 @@
    Tarjeta resumen con anillo de avance, tarjeta para agregar y lista por secciones. Ositos como detalle.
    Paleta rosada suave: rosa algodón, rosa palo, crema y ciruela suave. */
 :root{
-  --bg:#FFF6F8;
-  --blob-1:#FDE2EA;
-  --blob-2:#FBE7EF;
-  --blob-3:#FCEEF3;
-  --blob-4:#FFE8EE;
+  --bg:#FFFAFB;
+  --blob-1:#FDEDF2;
+  --blob-2:#FCF0F5;
+  --blob-3:#FDF4F7;
+  --blob-4:#FFF0F4;
   --glass:rgba(255,253,254,.95);
-  --glass-bar:rgba(255,246,248,.96);
-  --glass-line:#F8E4EB;
+  --glass-bar:rgba(255,250,251,.96);
+  --glass-line:#FAEDF1;
   --surface:#FFFDFE;
-  --surface-2:#FDF0F4;
+  --surface-2:#FEF5F8;
   --ink:#4D3441;
   --muted:#A3808F;
-  --line:#F5DEE7;
-  --g1:#F4B4C6;
-  --g2:#F8D3DE;
-  --accent:#F2B1C3;
+  --line:#F8E9EE;
+  --g1:#F8CDD9;
+  --g2:#FBE4EB;
+  --accent:#F7CBD7;
   --accent-ink:#4A2334;
-  --accent-strong:#B5577A;
-  --accent-soft:#FDE6EE;
-  --danger-bg:#FBD9E3;
+  --accent-strong:#BD6A8A;
+  --accent-soft:#FEF1F5;
+  --danger-bg:#FDE6EC;
   --danger-ink:#A33E62;
   --ring:#C2607F;
   --ok:#7DB38E;
   --warn:#D9A35C;
-  --c-fruta:#FDE5E6;
+  --c-fruta:#FEEFEF;
   --c-verdura:#EDF4EA;
   --c-lacteo:#FFF4E8;
-  --c-carne:#FCE1E8;
-  --c-despensa:#FCEDEC;
-  --c-bebe:#F6E6F2;
+  --c-carne:#FDEDF1;
+  --c-despensa:#FDF3F2;
+  --c-bebe:#F9EFF7;
   --c-hogar:#F0EAF4;
-  --c-otro:#FCEEF3;
+  --c-otro:#FDF4F7;
   --c-panaderia:var(--c-despensa); --c-abarrotes:var(--c-despensa); --c-condimento:var(--c-fruta); --c-bebida:var(--c-hogar);
   --c-dulce:var(--c-carne); --c-limpieza:var(--c-hogar); --c-cuidado:var(--c-bebe); --c-mascota:var(--c-otro);
   --toast-bg:rgba(77,52,65,.95);
   --toast-ink:#FFF6F8;
   --scrim:rgba(70,30,50,.34);
-  --deco:.55;
-  --shadow:0 16px 34px -22px rgba(190,90,125,.38),0 2px 6px -2px rgba(190,90,125,.07);
-  --shadow-sm:0 8px 16px -14px rgba(190,90,125,.45);
+  --deco:.45;
+  --shadow:0 16px 34px -22px rgba(200,120,150,.26),0 2px 6px -2px rgba(200,120,150,.05);
+  --shadow-sm:0 8px 16px -14px rgba(200,120,150,.32);
   --f-display:"Fredoka","Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   --r-lg:26px;
@@ -75,7 +75,7 @@
     --bg:#221A1F; --blob-1:#3B2532; --blob-2:#35242F; --blob-3:#2F232B; --blob-4:#3A2830;
     --glass:rgba(46,33,41,.95); --glass-bar:rgba(34,26,31,.96); --glass-line:rgba(255,255,255,.06);
     --surface:#2E2229; --surface-2:#382A33; --ink:#F9E9EF; --muted:#C7A7B5; --line:#4B3743;
-    --g1:#E6A5B9; --g2:#E2B8C6; --accent:#E6A5B9; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
+    --g1:#DDB0C0; --g2:#DEC2CD; --accent:#DDB0C0; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
     --accent-soft:#47303C; --danger-bg:#56303E; --danger-ink:#F8C4D2; --ring:#F5BCCD; --ok:#97C7A5; --warn:#E5BC7C;
     --c-fruta:#4D3138; --c-verdura:#34403A; --c-lacteo:#4A3F36; --c-carne:#4E3039;
     --c-despensa:#483638; --c-bebe:#45354A; --c-hogar:#3B3746; --c-otro:#47333D;
@@ -88,7 +88,7 @@
     --bg:#221A1F; --blob-1:#3B2532; --blob-2:#35242F; --blob-3:#2F232B; --blob-4:#3A2830;
     --glass:rgba(46,33,41,.95); --glass-bar:rgba(34,26,31,.96); --glass-line:rgba(255,255,255,.06);
     --surface:#2E2229; --surface-2:#382A33; --ink:#F9E9EF; --muted:#C7A7B5; --line:#4B3743;
-    --g1:#E6A5B9; --g2:#E2B8C6; --accent:#E6A5B9; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
+    --g1:#DDB0C0; --g2:#DEC2CD; --accent:#DDB0C0; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
     --accent-soft:#47303C; --danger-bg:#56303E; --danger-ink:#F8C4D2; --ring:#F5BCCD; --ok:#97C7A5; --warn:#E5BC7C;
     --c-fruta:#4D3138; --c-verdura:#34403A; --c-lacteo:#4A3F36; --c-carne:#4E3039;
     --c-despensa:#483638; --c-bebe:#45354A; --c-hogar:#3B3746; --c-otro:#47333D;
@@ -115,7 +115,7 @@ svg{display:block}
     radial-gradient(520px 420px at 0% 78%,var(--blob-3),transparent 70%),
     radial-gradient(420px 360px at 105% 100%,var(--blob-4),transparent 70%)}
 .bg::after{content:"";position:absolute;inset:0;opacity:var(--deco);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23F2B6C6'%3E%3Cpath d='M22 33s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 29 24c0 4.6-7 9-7 9z'/%3E%3Cpath d='M104 78l2 4.4 4.8.6-3.5 3.3.9 4.8-4.2-2.4-4.2 2.4.9-4.8-3.5-3.3 4.8-.6z'/%3E%3Ccircle cx='64' cy='122' r='2'/%3E%3Ccircle cx='134' cy='22' r='1.6'/%3E%3Cpath d='M128 132s-4.5-2.8-4.5-5.8a2.6 2.6 0 0 1 4.5-1.7 2.6 2.6 0 0 1 4.5 1.7c0 3-4.5 5.8-4.5 5.8z'/%3E%3C/g%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23F7D3DD'%3E%3Cpath d='M22 33s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 29 24c0 4.6-7 9-7 9z'/%3E%3Cpath d='M104 78l2 4.4 4.8.6-3.5 3.3.9 4.8-4.2-2.4-4.2 2.4.9-4.8-3.5-3.3 4.8-.6z'/%3E%3Ccircle cx='64' cy='122' r='2'/%3E%3Ccircle cx='134' cy='22' r='1.6'/%3E%3Cpath d='M128 132s-4.5-2.8-4.5-5.8a2.6 2.6 0 0 1 4.5-1.7 2.6 2.6 0 0 1 4.5 1.7c0 3-4.5 5.8-4.5 5.8z'/%3E%3C/g%3E%3C/svg%3E")}
 .app{position:relative;z-index:1}
 /* Ositos de decoración */
 .osito{position:absolute;width:54px;height:46px;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px rgba(190,90,125,.2))}
@@ -1342,7 +1342,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   function pintarTema(){
     var d = esOscuro(), txt = d ? "Cambiar a modo diurno" : "Cambiar a modo nocturno";
     $("tema").setAttribute("aria-label", txt); $("tema").title = txt;
-    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#221A1F" : "#FFF6F8"); });
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#221A1F" : "#FFFAFB"); });
   }
   $("tema").addEventListener("click", function(){
     var nuevo = esOscuro() ? "light" : "dark";
