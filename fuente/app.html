@@ -7,48 +7,48 @@
 <style>
 /* Layout: una columna tipo app (máx. 560px) sobre un fondo crema con corazoncitos y estrellas muy suaves.
    Tarjeta resumen con anillo de avance, tarjeta para agregar y lista por secciones. Ositos como detalle.
-   Paleta neutra femenina: crema, rosa palo, nude, avena y cacao. */
+   Paleta rosada suave: rosa algodón, rosa palo, crema y ciruela suave. */
 :root{
-  --bg:#FBF6F2;
-  --blob-1:#F4E2DC;
-  --blob-2:#EFE4DA;
-  --blob-3:#F0E8E1;
-  --blob-4:#F3E6DA;
-  --glass:rgba(255,253,251,.95);
-  --glass-bar:rgba(251,246,242,.96);
-  --glass-line:#F0E4DD;
-  --surface:#FFFDFB;
-  --surface-2:#F7EFEA;
-  --ink:#4A3A36;
-  --muted:#9A8580;
-  --line:#EDE0D8;
-  --g1:#DDB0A8;
-  --g2:#D9C3B1;
-  --accent:#D7A9A1;
-  --accent-ink:#3F2A27;
-  --accent-strong:#A5655C;
-  --accent-soft:#F5E6E0;
-  --danger-bg:#F4DAD5;
-  --danger-ink:#9A4A43;
-  --ring:#B07068;
-  --ok:#86A685;
-  --warn:#C49C59;
-  --c-fruta:#F6E5DB;
-  --c-verdura:#E8EBDD;
-  --c-lacteo:#F6EFDF;
-  --c-carne:#F4E0DD;
-  --c-despensa:#F0E6DA;
-  --c-bebe:#EFE4E7;
-  --c-hogar:#E9E8E4;
-  --c-otro:#F3E9E4;
+  --bg:#FFF6F8;
+  --blob-1:#FDE2EA;
+  --blob-2:#FBE7EF;
+  --blob-3:#FCEEF3;
+  --blob-4:#FFE8EE;
+  --glass:rgba(255,253,254,.95);
+  --glass-bar:rgba(255,246,248,.96);
+  --glass-line:#F8E4EB;
+  --surface:#FFFDFE;
+  --surface-2:#FDF0F4;
+  --ink:#4D3441;
+  --muted:#A3808F;
+  --line:#F5DEE7;
+  --g1:#F4B4C6;
+  --g2:#F8D3DE;
+  --accent:#F2B1C3;
+  --accent-ink:#4A2334;
+  --accent-strong:#B5577A;
+  --accent-soft:#FDE6EE;
+  --danger-bg:#FBD9E3;
+  --danger-ink:#A33E62;
+  --ring:#C2607F;
+  --ok:#7DB38E;
+  --warn:#D9A35C;
+  --c-fruta:#FDE5E6;
+  --c-verdura:#EDF4EA;
+  --c-lacteo:#FFF4E8;
+  --c-carne:#FCE1E8;
+  --c-despensa:#FCEDEC;
+  --c-bebe:#F6E6F2;
+  --c-hogar:#F0EAF4;
+  --c-otro:#FCEEF3;
   --c-panaderia:var(--c-despensa); --c-abarrotes:var(--c-despensa); --c-condimento:var(--c-fruta); --c-bebida:var(--c-hogar);
   --c-dulce:var(--c-carne); --c-limpieza:var(--c-hogar); --c-cuidado:var(--c-bebe); --c-mascota:var(--c-otro);
-  --toast-bg:rgba(74,58,54,.95);
-  --toast-ink:#FBF6F2;
-  --scrim:rgba(58,40,36,.36);
-  --deco:.5;
-  --shadow:0 16px 34px -22px rgba(120,80,70,.38),0 2px 6px -2px rgba(120,80,70,.07);
-  --shadow-sm:0 8px 16px -14px rgba(120,80,70,.45);
+  --toast-bg:rgba(77,52,65,.95);
+  --toast-ink:#FFF6F8;
+  --scrim:rgba(70,30,50,.34);
+  --deco:.55;
+  --shadow:0 16px 34px -22px rgba(190,90,125,.38),0 2px 6px -2px rgba(190,90,125,.07);
+  --shadow-sm:0 8px 16px -14px rgba(190,90,125,.45);
   --f-display:"Fredoka","Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   --r-lg:26px;
@@ -56,32 +56,32 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1F1A19; --blob-1:#3A2B29; --blob-2:#332B27; --blob-3:#2D2A27; --blob-4:#382E28;
-    --glass:rgba(43,36,34,.95); --glass-bar:rgba(31,26,25,.96); --glass-line:rgba(255,255,255,.06);
-    --surface:#2B2422; --surface-2:#352C29; --ink:#F4E9E3; --muted:#BCA89F; --line:#46393A;
-    --g1:#C99A92; --g2:#BBA08E; --accent:#C99A92; --accent-ink:#2A1C1A; --accent-strong:#E9BBB2;
-    --accent-soft:#40302D; --danger-bg:#4E3230; --danger-ink:#F2C3BC; --ring:#E9BBB2; --ok:#9DBB9A; --warn:#D8B577;
-    --c-fruta:#4A3830; --c-verdura:#373D31; --c-lacteo:#463E31; --c-carne:#4A3533;
-    --c-despensa:#433A31; --c-bebe:#433840; --c-hogar:#383A3A; --c-otro:#423633;
-    --toast-bg:rgba(244,233,227,.96); --toast-ink:#2B2422; --scrim:rgba(0,0,0,.55); --deco:.16;
+    --bg:#221A1F; --blob-1:#3B2532; --blob-2:#35242F; --blob-3:#2F232B; --blob-4:#3A2830;
+    --glass:rgba(46,33,41,.95); --glass-bar:rgba(34,26,31,.96); --glass-line:rgba(255,255,255,.06);
+    --surface:#2E2229; --surface-2:#382A33; --ink:#F9E9EF; --muted:#C7A7B5; --line:#4B3743;
+    --g1:#E6A5B9; --g2:#E2B8C6; --accent:#E6A5B9; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
+    --accent-soft:#47303C; --danger-bg:#56303E; --danger-ink:#F8C4D2; --ring:#F5BCCD; --ok:#97C7A5; --warn:#E5BC7C;
+    --c-fruta:#4D3138; --c-verdura:#34403A; --c-lacteo:#4A3F36; --c-carne:#4E3039;
+    --c-despensa:#483638; --c-bebe:#45354A; --c-hogar:#3B3746; --c-otro:#47333D;
+    --toast-bg:rgba(249,233,239,.96); --toast-ink:#2E2229; --scrim:rgba(0,0,0,.55); --deco:.18;
     --shadow:0 16px 34px -22px rgba(0,0,0,.8),0 2px 6px -2px rgba(0,0,0,.3); --shadow-sm:0 8px 16px -14px rgba(0,0,0,.85);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-    --bg:#1F1A19; --blob-1:#3A2B29; --blob-2:#332B27; --blob-3:#2D2A27; --blob-4:#382E28;
-    --glass:rgba(43,36,34,.95); --glass-bar:rgba(31,26,25,.96); --glass-line:rgba(255,255,255,.06);
-    --surface:#2B2422; --surface-2:#352C29; --ink:#F4E9E3; --muted:#BCA89F; --line:#46393A;
-    --g1:#C99A92; --g2:#BBA08E; --accent:#C99A92; --accent-ink:#2A1C1A; --accent-strong:#E9BBB2;
-    --accent-soft:#40302D; --danger-bg:#4E3230; --danger-ink:#F2C3BC; --ring:#E9BBB2; --ok:#9DBB9A; --warn:#D8B577;
-    --c-fruta:#4A3830; --c-verdura:#373D31; --c-lacteo:#463E31; --c-carne:#4A3533;
-    --c-despensa:#433A31; --c-bebe:#433840; --c-hogar:#383A3A; --c-otro:#423633;
-    --toast-bg:rgba(244,233,227,.96); --toast-ink:#2B2422; --scrim:rgba(0,0,0,.55); --deco:.16;
+    --bg:#221A1F; --blob-1:#3B2532; --blob-2:#35242F; --blob-3:#2F232B; --blob-4:#3A2830;
+    --glass:rgba(46,33,41,.95); --glass-bar:rgba(34,26,31,.96); --glass-line:rgba(255,255,255,.06);
+    --surface:#2E2229; --surface-2:#382A33; --ink:#F9E9EF; --muted:#C7A7B5; --line:#4B3743;
+    --g1:#E6A5B9; --g2:#E2B8C6; --accent:#E6A5B9; --accent-ink:#2B1621; --accent-strong:#F5BCCD;
+    --accent-soft:#47303C; --danger-bg:#56303E; --danger-ink:#F8C4D2; --ring:#F5BCCD; --ok:#97C7A5; --warn:#E5BC7C;
+    --c-fruta:#4D3138; --c-verdura:#34403A; --c-lacteo:#4A3F36; --c-carne:#4E3039;
+    --c-despensa:#483638; --c-bebe:#45354A; --c-hogar:#3B3746; --c-otro:#47333D;
+    --toast-bg:rgba(249,233,239,.96); --toast-ink:#2E2229; --scrim:rgba(0,0,0,.55); --deco:.18;
     --shadow:0 16px 34px -22px rgba(0,0,0,.8),0 2px 6px -2px rgba(0,0,0,.3); --shadow-sm:0 8px 16px -14px rgba(0,0,0,.85);
     color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}   /* sin la espera del doble toque: cada toque responde al instante */
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:16;background:var(--bg)}
 [hidden]{display:none!important}
@@ -99,12 +99,26 @@ svg{display:block}
     radial-gradient(520px 420px at 0% 78%,var(--blob-3),transparent 70%),
     radial-gradient(420px 360px at 105% 100%,var(--blob-4),transparent 70%)}
 .bg::after{content:"";position:absolute;inset:0;opacity:var(--deco);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23D8B6AC'%3E%3Cpath d='M22 33s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 29 24c0 4.6-7 9-7 9z'/%3E%3Cpath d='M104 78l2 4.4 4.8.6-3.5 3.3.9 4.8-4.2-2.4-4.2 2.4.9-4.8-3.5-3.3 4.8-.6z'/%3E%3Ccircle cx='64' cy='122' r='2'/%3E%3Ccircle cx='134' cy='22' r='1.6'/%3E%3Cpath d='M128 132s-4.5-2.8-4.5-5.8a2.6 2.6 0 0 1 4.5-1.7 2.6 2.6 0 0 1 4.5 1.7c0 3-4.5 5.8-4.5 5.8z'/%3E%3C/g%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23F2B6C6'%3E%3Cpath d='M22 33s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 29 24c0 4.6-7 9-7 9z'/%3E%3Cpath d='M104 78l2 4.4 4.8.6-3.5 3.3.9 4.8-4.2-2.4-4.2 2.4.9-4.8-3.5-3.3 4.8-.6z'/%3E%3Ccircle cx='64' cy='122' r='2'/%3E%3Ccircle cx='134' cy='22' r='1.6'/%3E%3Cpath d='M128 132s-4.5-2.8-4.5-5.8a2.6 2.6 0 0 1 4.5-1.7 2.6 2.6 0 0 1 4.5 1.7c0 3-4.5 5.8-4.5 5.8z'/%3E%3C/g%3E%3C/svg%3E")}
 .app{position:relative;z-index:1}
 /* Ositos de decoración */
-.osito{position:absolute;width:54px;height:46px;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px rgba(120,80,70,.18))}
+.osito{position:absolute;width:54px;height:46px;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px rgba(190,90,125,.2))}
 .hero{position:relative}
 .hero .osito{top:-37px;right:26px}
+/* Frutitas con carita: se mecen suavemente */
+.kw{display:block;pointer-events:none;animation:mecer 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.kw svg{width:100%;height:100%}
+@keyframes mecer{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+.brandbox{position:relative}
+.bb-izq,.bb-der{position:absolute;width:30px;height:30px;top:20px}
+.bb-izq{left:calc(50% - 74px)}
+.bb-der{left:calc(50% + 44px);animation-delay:-1.4s}
+.composer{position:relative;overflow:visible}
+.comp-palta{position:absolute;top:-22px;right:22px;width:38px;height:38px;animation-delay:-.8s}
+.day-head{position:relative}
+.dh-naranja{width:30px;height:30px;margin-left:auto}
+.dh-fresa{width:26px;height:26px;animation-delay:-1.6s}
+.vac-fresa{width:40px;height:40px;margin:-36px 0 0 calc(50% + 26px)}
 .week{position:relative}
 #sMenu .week{margin-top:24px}
 .week .osito{top:-35px;left:22px;width:48px;height:41px}
@@ -329,6 +343,7 @@ svg{display:block}
 .splash-logo::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--g1);opacity:0;animation:onda 1.6s ease-out .3s infinite}
 .splash-logo svg{width:84px;height:84px;animation:flota 2.2s ease-in-out infinite}
 .splash-logo .osito{position:absolute;right:-30px;bottom:-14px;width:62px;height:52px;animation:none}
+.splash-logo .kw{position:absolute;left:-26px;top:-8px;width:40px;height:40px}
 .splash-t{margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:1.7rem;letter-spacing:-.2px;color:var(--ink)}
 .splash-s{margin:-10px 0 0;font-weight:700;font-size:.9rem;color:var(--muted)}
 .splash-dots{display:flex;gap:7px;margin-top:6px}
@@ -421,6 +436,19 @@ svg{display:block}
 .rc-body,.ar-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .rc-body strong,.ar-body strong{font-weight:800;font-size:1.02rem;line-height:1.25;overflow-wrap:anywhere}
 .rc-body small{font-weight:700;font-size:.82rem;color:var(--muted)}
+.rc-nut{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.rc-nut i{font-style:normal;display:inline-flex;align-items:center;gap:3px;background:var(--surface-2);border-radius:999px;padding:2px 8px 2px 3px;font-size:.72rem;font-weight:800;color:var(--accent-strong)}
+.rc-nut b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--surface);font-size:11px}
+.rec-hero{position:relative;border-radius:var(--r-lg);padding:14px 16px;display:flex;align-items:center;gap:12px;overflow:hidden}
+.rec-hero .osito{position:static;width:70px;height:59px;flex:none}
+.rec-hero-t{min-width:0;position:relative;z-index:1}
+.rec-hero-t h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:1.2rem;line-height:1.1}
+.rec-hero-t p{margin:2px 0 0}
+#recCuenta{font-weight:700;font-size:.85rem;color:var(--muted)}
+.rh-fresa{position:absolute;right:16px;top:10px;width:34px;height:34px}
+.rh-palta{position:absolute;right:52px;bottom:-6px;width:30px;height:30px;animation-delay:-1.2s}
+.bor-card{width:100%;border:1px dashed var(--g1);text-align:left;cursor:pointer}
+.bor-ir{background:var(--surface);border-radius:999px;padding:6px 12px;color:var(--ink);font-size:.84rem;flex:none}
 .ar-body small{font-weight:700;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- Panel inferior (recetas y menú) ---------- */
@@ -452,6 +480,9 @@ select.inp{appearance:none;-webkit-appearance:none;cursor:pointer}
 .slotbar span{flex:1 1 140px;font-weight:800;font-size:.86rem;color:var(--accent-strong)}
 .slotbar button{border:0;background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:800;font-size:.85rem;color:var(--ink)}
 .pn-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pn-actions.tres{grid-template-columns:repeat(3,1fr)}
+.pn-actions .ghost{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px}
+.bi{width:18px;height:18px;flex:none}
 .ghost.danger{color:var(--danger-ink);border-color:var(--danger-bg)}
 .ghost.sm{padding:10px 12px;font-size:.9rem}
 a.ghost{display:block;text-align:center;text-decoration:none}
@@ -477,6 +508,9 @@ a.ghost{display:block;text-align:center;text-decoration:none}
 .nchip b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface);font-size:13px}
 .nutri-box{background:var(--surface-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .nutri-box .nchip{background:var(--surface)}
+.borrador{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--accent-soft);border-radius:16px;padding:9px 12px;font-weight:800;font-size:.88rem;color:var(--accent-strong)}
+.borrador span{flex:1 1 180px}
+.borrador button{border:0;background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.84rem;color:var(--ink)}
 .nota-mini{margin:0!important;font-size:.78rem!important;font-weight:700!important;color:var(--muted)!important}
 .nutri-vacio{font-size:.85rem;font-weight:700;color:var(--muted)}
 /* Selector moderno */
@@ -513,6 +547,8 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
 .grip svg{width:18px;height:18px}
 .grip:active{cursor:grabbing}
 .item.arrastrando .row{opacity:.3}
+.row{-webkit-touch-callout:none}
+.item.presionando .row{transform:scale(.985);transition:transform .38s ease}
 .fantasma{position:fixed;z-index:50;pointer-events:none;margin:0;animation:none!important;transition:none}
 .fantasma .row{box-shadow:var(--shadow);border-color:var(--g1)}
 .moviendo,.moviendo *{-webkit-user-select:none;user-select:none;cursor:grabbing}
@@ -527,23 +563,23 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-in">
     <div class="splash-logo"><svg viewBox="88 104 336 346" aria-hidden="true">
-      <path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#D9A88C" stroke-width="24" stroke-linecap="round"/>
+      <path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#EBA3B5" stroke-width="24" stroke-linecap="round"/>
       <circle cx="198" cy="252" r="44" fill="#CFDCC6"/>
       <circle cx="306" cy="246" r="48" fill="#F0DCA6"/>
       <path d="M300 200 q16 -26 40 -22 q-10 26 -40 22z" fill="#A9C29C"/>
       <path d="M118 300 L394 300 L362 424 Q357 442 338 442 L174 442 Q155 442 150 424 Z" fill="#FFF3E6"/>
-      <g stroke="#E6C3AB" stroke-width="10" stroke-linecap="round">
+      <g stroke="#F5C6D1" stroke-width="10" stroke-linecap="round">
         <line x1="138" y1="340" x2="374" y2="340"/><line x1="148" y1="380" x2="364" y2="380"/><line x1="160" y1="418" x2="352" y2="418"/>
         <line x1="200" y1="306" x2="208" y2="436"/><line x1="256" y1="306" x2="256" y2="436"/><line x1="312" y1="306" x2="304" y2="436"/>
       </g>
-      <rect x="96" y="268" width="320" height="50" rx="25" fill="#D9A88C"/>
+      <rect x="96" y="268" width="320" height="50" rx="25" fill="#EBA3B5"/>
       <g transform="translate(256 150)">
-        <path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#D99A93"/>
-        <path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#D99A93"/>
-        <path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#C7857E"/>
-        <circle r="15" fill="#EBC0B8"/>
+        <path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#F28FAD"/>
+        <path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#F28FAD"/>
+        <path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#E2789A"/>
+        <circle r="15" fill="#F9B9CB"/>
       </g>
-    </svg><svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#C99B7E"/><circle cx="16" cy="14" r="4.6" fill="#EBCBB6"/><circle cx="48" cy="14" r="9" fill="#C99B7E"/><circle cx="48" cy="14" r="4.6" fill="#EBCBB6"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#D99A93"/><circle cx="15" cy="9" r="1.8" fill="#C7857E"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#D6AC90"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#F3E0D1"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#5A3F36"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#5A3F36" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="40.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#A97E64" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </svg><svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#EFB0C0"/><circle cx="16" cy="14" r="4.6" fill="#FDE1E8"/><circle cx="48" cy="14" r="9" fill="#EFB0C0"/><circle cx="48" cy="14" r="4.6" fill="#FDE1E8"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#F28FAD"/><circle cx="15" cy="9" r="1.8" fill="#E2789A"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#F6C5D1"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#FFF0F3"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#7A4258"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#7A4258" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="40.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#D88CA3" stroke-width="1.4" stroke-linecap="round"/></svg><span class="kw kw-fresa" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44c-9-4-16-12-16-20 0-6 5-10 10-9 2 0 4 1 6 2 2-1 4-2 6-2 5-1 10 3 10 9 0 8-7 16-16 20z" fill="#F7A1B6"/><path d="M15 11c3 1 6 3 9 4 3-1 6-3 9-4-1 4-4 6-9 6s-8-2-9-6z" fill="#A8DDB0"/><path d="M24 15V8" stroke="#8ACB97" stroke-width="2.4" stroke-linecap="round"/><g fill="#FFE6EC"><ellipse cx="14.5" cy="22" rx="1" ry="1.5"/><ellipse cx="33.5" cy="22" rx="1" ry="1.5"/><ellipse cx="18" cy="35" rx="1" ry="1.5"/><ellipse cx="30" cy="35" rx="1" ry="1.5"/><ellipse cx="24" cy="39" rx="1" ry="1.5"/></g><circle cx="19.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="20" cy="25.4" r=".6" fill="#fff"/><circle cx="29" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/><ellipse cx="32" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/></svg></span></div>
     <p class="splash-t">Mi Canastita</p>
     <p class="splash-s">Lista de compras y comidas</p>
     <div class="splash-dots"><i></i><i></i><i></i></div>
@@ -560,22 +596,24 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
       <svg class="ic-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
     </button>
     <div class="brandbox" id="marca">
+    <span class="kw kw-fresa bb-izq" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44c-9-4-16-12-16-20 0-6 5-10 10-9 2 0 4 1 6 2 2-1 4-2 6-2 5-1 10 3 10 9 0 8-7 16-16 20z" fill="#F7A1B6"/><path d="M15 11c3 1 6 3 9 4 3-1 6-3 9-4-1 4-4 6-9 6s-8-2-9-6z" fill="#A8DDB0"/><path d="M24 15V8" stroke="#8ACB97" stroke-width="2.4" stroke-linecap="round"/><g fill="#FFE6EC"><ellipse cx="14.5" cy="22" rx="1" ry="1.5"/><ellipse cx="33.5" cy="22" rx="1" ry="1.5"/><ellipse cx="18" cy="35" rx="1" ry="1.5"/><ellipse cx="30" cy="35" rx="1" ry="1.5"/><ellipse cx="24" cy="39" rx="1" ry="1.5"/></g><circle cx="19.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="20" cy="25.4" r=".6" fill="#fff"/><circle cx="29" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/><ellipse cx="32" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/></svg></span>
+    <span class="kw kw-manzana bb-der" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 16c0-3 1-6 3-8" stroke="#B58A93" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M27 11c3-3 7-3 9-1-2 3-6 4-9 1z" fill="#A8DDB0"/><path d="M24 17c-3-3-9-3-12 1-4 5-2 14 3 19 3 3 6 4 9 2 3 2 6 1 9-2 5-5 7-14 3-19-3-4-9-4-12-1z" fill="#F6B6C4"/><path d="M15 21c-1 2-1 4 0 6" stroke="#FFE2E9" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="19.5" cy="27" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="27" r="1.9" fill="#5A2E43"/><circle cx="20" cy="26.4" r=".6" fill="#fff"/><circle cx="29" cy="26.4" r=".6" fill="#fff"/><path d="M22 30.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="30.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".5"/><ellipse cx="32" cy="30.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".5"/></svg></span>
     <svg class="logo" viewBox="88 104 336 346" aria-hidden="true">
-      <path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#D9A88C" stroke-width="24" stroke-linecap="round"/>
+      <path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#EBA3B5" stroke-width="24" stroke-linecap="round"/>
       <circle cx="198" cy="252" r="44" fill="#CFDCC6"/>
       <circle cx="306" cy="246" r="48" fill="#F0DCA6"/>
       <path d="M300 200 q16 -26 40 -22 q-10 26 -40 22z" fill="#A9C29C"/>
       <path d="M118 300 L394 300 L362 424 Q357 442 338 442 L174 442 Q155 442 150 424 Z" fill="#FFF3E6"/>
-      <g stroke="#E6C3AB" stroke-width="10" stroke-linecap="round">
+      <g stroke="#F5C6D1" stroke-width="10" stroke-linecap="round">
         <line x1="138" y1="340" x2="374" y2="340"/><line x1="148" y1="380" x2="364" y2="380"/><line x1="160" y1="418" x2="352" y2="418"/>
         <line x1="200" y1="306" x2="208" y2="436"/><line x1="256" y1="306" x2="256" y2="436"/><line x1="312" y1="306" x2="304" y2="436"/>
       </g>
-      <rect x="96" y="268" width="320" height="50" rx="25" fill="#D9A88C"/>
+      <rect x="96" y="268" width="320" height="50" rx="25" fill="#EBA3B5"/>
       <g transform="translate(256 150)">
-        <path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#D99A93"/>
-        <path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#D99A93"/>
-        <path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#C7857E"/>
-        <circle r="15" fill="#EBC0B8"/>
+        <path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#F28FAD"/>
+        <path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#F28FAD"/>
+        <path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#E2789A"/>
+        <circle r="15" fill="#F9B9CB"/>
       </g>
     </svg>
     <div class="brand">
@@ -601,7 +639,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
 
 <main class="wrap" id="vCompras">
   <section class="hero glass" id="summary" aria-live="polite">
-    <svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#C99B7E"/><circle cx="16" cy="14" r="4.6" fill="#EBCBB6"/><circle cx="48" cy="14" r="9" fill="#C99B7E"/><circle cx="48" cy="14" r="4.6" fill="#EBCBB6"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#D99A93"/><circle cx="15" cy="9" r="1.8" fill="#C7857E"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#D6AC90"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#F3E0D1"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#5A3F36"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#5A3F36" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="40.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#A97E64" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#EFB0C0"/><circle cx="16" cy="14" r="4.6" fill="#FDE1E8"/><circle cx="48" cy="14" r="9" fill="#EFB0C0"/><circle cx="48" cy="14" r="4.6" fill="#FDE1E8"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#F28FAD"/><circle cx="15" cy="9" r="1.8" fill="#E2789A"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#F6C5D1"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#FFF0F3"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#7A4258"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#7A4258" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="40.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#D88CA3" stroke-width="1.4" stroke-linecap="round"/></svg>
     <div class="hero-txt">
       <p class="eyebrow" id="heroEyebrow">Por comprar</p>
       <p class="hero-big" id="heroBig">0 productos</p>
@@ -618,6 +656,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   </section>
 
   <form class="composer glass" id="form" autocomplete="off" novalidate>
+    <span class="kw kw-palta comp-palta" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5c-6 0-9 6-10 12-2 5-5 9-5 14 0 8 7 13 15 13s15-5 15-13c0-5-3-9-5-14-1-6-4-12-10-12z" fill="#B9DE9F"/><path d="M24 10c-4 0-6 5-7 9-2 4-4 7-4 11 0 6 5 10 11 10s11-4 11-10c0-4-2-7-4-11-1-4-3-9-7-9z" fill="#F1F9DC"/><circle cx="24" cy="32" r="6" fill="#F3B7C4"/><circle cx="20.5" cy="22" r="1.7" fill="#5A2E43"/><circle cx="27.5" cy="22" r="1.7" fill="#5A2E43"/><path d="M22.3 24.8c1 1 2.4 1 3.4 0" stroke="#5A2E43" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="25" rx="2" ry="1.2" fill="#EF6F94" opacity=".5"/><ellipse cx="30.5" cy="25" rx="2" ry="1.2" fill="#EF6F94" opacity=".5"/></svg></span>
     <div class="comp-head">
       <span class="lbl" id="formTitle">Nuevo producto</span>
       <button class="cancel" type="button" id="cancelar" hidden>Cancelar</button>
@@ -669,7 +708,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     <button type="button" id="limpiarEjemplos">Empezar mi lista</button>
   </div>
 
-  <div class="sec" id="secPend" hidden><h2>Por comprar</h2><span class="count" id="cPend">0</span><small>⠿ arrastra para cambiar de sección</small></div>
+  <div class="sec" id="secPend" hidden><h2>Por comprar</h2><span class="count" id="cPend">0</span><small>Mantén presionado para moverlo</small></div>
   <ul class="list" id="pendientes" aria-label="Por comprar"></ul>
   <div class="sec" id="tituloListos" hidden><h2>En la canasta</h2><span class="count" id="cListos">0</span></div>
   <ul class="list" id="listos" aria-label="Ya comprados"></ul>
@@ -682,7 +721,8 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
       <rect x="96" y="268" width="320" height="50" rx="25" fill="var(--g2)"/>
       <circle cx="256" cy="150" r="18" fill="var(--g1)"/>
     </svg>
-    <svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#C99B7E"/><circle cx="16" cy="14" r="4.6" fill="#EBCBB6"/><circle cx="48" cy="14" r="9" fill="#C99B7E"/><circle cx="48" cy="14" r="4.6" fill="#EBCBB6"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#D99A93"/><circle cx="15" cy="9" r="1.8" fill="#C7857E"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#D6AC90"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#F3E0D1"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#5A3F36"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#5A3F36" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="40.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#A97E64" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#EFB0C0"/><circle cx="16" cy="14" r="4.6" fill="#FDE1E8"/><circle cx="48" cy="14" r="9" fill="#EFB0C0"/><circle cx="48" cy="14" r="4.6" fill="#FDE1E8"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#F28FAD"/><circle cx="15" cy="9" r="1.8" fill="#E2789A"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#F6C5D1"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#FFF0F3"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#7A4258"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#7A4258" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="40.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#D88CA3" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span class="kw kw-fresa vac-fresa" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44c-9-4-16-12-16-20 0-6 5-10 10-9 2 0 4 1 6 2 2-1 4-2 6-2 5-1 10 3 10 9 0 8-7 16-16 20z" fill="#F7A1B6"/><path d="M15 11c3 1 6 3 9 4 3-1 6-3 9-4-1 4-4 6-9 6s-8-2-9-6z" fill="#A8DDB0"/><path d="M24 15V8" stroke="#8ACB97" stroke-width="2.4" stroke-linecap="round"/><g fill="#FFE6EC"><ellipse cx="14.5" cy="22" rx="1" ry="1.5"/><ellipse cx="33.5" cy="22" rx="1" ry="1.5"/><ellipse cx="18" cy="35" rx="1" ry="1.5"/><ellipse cx="30" cy="35" rx="1" ry="1.5"/><ellipse cx="24" cy="39" rx="1" ry="1.5"/></g><circle cx="19.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="20" cy="25.4" r=".6" fill="#fff"/><circle cx="29" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/><ellipse cx="32" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/></svg></span>
     <h2>Tu canastita está vacía</h2>
     <p>Escribe arriba lo que necesitas y toca “Agregar a la lista”.</p>
   </div>
@@ -708,6 +748,13 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   <section class="stack-s" id="sMenu" aria-label="Menú semanal"></section>
 
   <section class="stack-s" id="sRecetas" aria-label="Recetario" hidden>
+    <div class="rec-hero glass">
+      <svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#EFB0C0"/><circle cx="16" cy="14" r="4.6" fill="#FDE1E8"/><circle cx="48" cy="14" r="9" fill="#EFB0C0"/><circle cx="48" cy="14" r="4.6" fill="#FDE1E8"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#F28FAD"/><circle cx="15" cy="9" r="1.8" fill="#E2789A"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#F6C5D1"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#FFF0F3"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#7A4258"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#7A4258" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="40.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#D88CA3" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <div class="rec-hero-t"><p class="eyebrow">Recetario</p><h2>Recetas para la bebita</h2><p id="recCuenta">0 recetas</p></div>
+      <span class="kw kw-fresa rh-fresa" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44c-9-4-16-12-16-20 0-6 5-10 10-9 2 0 4 1 6 2 2-1 4-2 6-2 5-1 10 3 10 9 0 8-7 16-16 20z" fill="#F7A1B6"/><path d="M15 11c3 1 6 3 9 4 3-1 6-3 9-4-1 4-4 6-9 6s-8-2-9-6z" fill="#A8DDB0"/><path d="M24 15V8" stroke="#8ACB97" stroke-width="2.4" stroke-linecap="round"/><g fill="#FFE6EC"><ellipse cx="14.5" cy="22" rx="1" ry="1.5"/><ellipse cx="33.5" cy="22" rx="1" ry="1.5"/><ellipse cx="18" cy="35" rx="1" ry="1.5"/><ellipse cx="30" cy="35" rx="1" ry="1.5"/><ellipse cx="24" cy="39" rx="1" ry="1.5"/></g><circle cx="19.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="20" cy="25.4" r=".6" fill="#fff"/><circle cx="29" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/><ellipse cx="32" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/></svg></span>
+      <span class="kw kw-palta rh-palta" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5c-6 0-9 6-10 12-2 5-5 9-5 14 0 8 7 13 15 13s15-5 15-13c0-5-3-9-5-14-1-6-4-12-10-12z" fill="#B9DE9F"/><path d="M24 10c-4 0-6 5-7 9-2 4-4 7-4 11 0 6 5 10 11 10s11-4 11-10c0-4-2-7-4-11-1-4-3-9-7-9z" fill="#F1F9DC"/><circle cx="24" cy="32" r="6" fill="#F3B7C4"/><circle cx="20.5" cy="22" r="1.7" fill="#5A2E43"/><circle cx="27.5" cy="22" r="1.7" fill="#5A2E43"/><path d="M22.3 24.8c1 1 2.4 1 3.4 0" stroke="#5A2E43" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="25" rx="2" ry="1.2" fill="#EF6F94" opacity=".5"/><ellipse cx="30.5" cy="25" rx="2" ry="1.2" fill="#EF6F94" opacity=".5"/></svg></span>
+    </div>
+    <div id="recBorrador"></div>
     <div class="tools">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -1148,10 +1195,11 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
       '<button type="button" class="check" aria-pressed="' + it.done + '" aria-label="' + (it.done ? "Desmarcar " : "Marcar como comprado: ") + esc(it.name) + '">' + CHECK + '</button>' +
       '<div class="ic" style="background:var(--c-' + e.cat + ')" aria-hidden="true">' + e.emoji + '</div>' +
       '<button type="button" class="body" aria-label="Editar ' + esc(it.name) + '"><span class="nm">' + esc(it.name) + '</span><span class="qt">' + cantTxt(it.qty, it.unit) + '</span></button>' +
-      (it.done ? '' : '<button type="button" class="grip" aria-label="Arrastrar ' + esc(it.name) + ' a otra sección">' + GRIP + '</button>') +
       '<button type="button" class="del" aria-label="Quitar ' + esc(it.name) + '">' + EQUIS + '</button></div></li>';
   }
-  var OSITO = '<svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#C99B7E"/><circle cx="16" cy="14" r="4.6" fill="#EBCBB6"/><circle cx="48" cy="14" r="9" fill="#C99B7E"/><circle cx="48" cy="14" r="4.6" fill="#EBCBB6"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#D99A93"/><circle cx="15" cy="9" r="1.8" fill="#C7857E"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#D6AC90"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#F3E0D1"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#5A3F36"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#5A3F36" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="40.5" cy="27" r="2.3" fill="#3F2C27"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#E5A49B" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#C99B7E"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#A97E64" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  var FRESA = '<svg viewBox="0 0 48 48"><path d="M24 44c-9-4-16-12-16-20 0-6 5-10 10-9 2 0 4 1 6 2 2-1 4-2 6-2 5-1 10 3 10 9 0 8-7 16-16 20z" fill="#F7A1B6"/><path d="M15 11c3 1 6 3 9 4 3-1 6-3 9-4-1 4-4 6-9 6s-8-2-9-6z" fill="#A8DDB0"/><path d="M24 15V8" stroke="#8ACB97" stroke-width="2.4" stroke-linecap="round"/><g fill="#FFE6EC"><ellipse cx="14.5" cy="22" rx="1" ry="1.5"/><ellipse cx="33.5" cy="22" rx="1" ry="1.5"/><ellipse cx="18" cy="35" rx="1" ry="1.5"/><ellipse cx="30" cy="35" rx="1" ry="1.5"/><ellipse cx="24" cy="39" rx="1" ry="1.5"/></g><circle cx="19.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="28.5" cy="26" r="1.9" fill="#5A2E43"/><circle cx="20" cy="25.4" r=".6" fill="#fff"/><circle cx="29" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/><ellipse cx="32" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".55"/></svg>';
+  var NARANJA = '<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#FFCDB2"/><path d="M24 12c0-2 1-4 3-5" stroke="#B58A93" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 10c3-2 6-2 8 0-2 2-5 3-8 0z" fill="#A8DDB0"/><circle cx="19" cy="26" r="1.9" fill="#5A2E43"/><circle cx="29" cy="26" r="1.9" fill="#5A2E43"/><circle cx="19.5" cy="25.4" r=".6" fill="#fff"/><circle cx="29.5" cy="25.4" r=".6" fill="#fff"/><path d="M22 29.5c1.2 1.3 2.8 1.3 4 0" stroke="#5A2E43" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="15.5" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".5"/><ellipse cx="32.5" cy="29.5" rx="2.4" ry="1.4" fill="#EF6F94" opacity=".5"/><circle cx="17" cy="19" r="1.6" fill="#FFE9DC"/></svg>';
+  var OSITO = '<svg class="osito" viewBox="0 0 64 54" aria-hidden="true"><circle cx="16" cy="14" r="9" fill="#EFB0C0"/><circle cx="16" cy="14" r="4.6" fill="#FDE1E8"/><circle cx="48" cy="14" r="9" fill="#EFB0C0"/><circle cx="48" cy="14" r="4.6" fill="#FDE1E8"/><path d="M9.5 5.5l5.5 3.5-5.5 3.5zM20.5 5.5L15 9l5.5 3.5z" fill="#F28FAD"/><circle cx="15" cy="9" r="1.8" fill="#E2789A"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#F6C5D1"/><ellipse cx="32" cy="37" rx="10" ry="7.5" fill="#FFF0F3"/><ellipse cx="32" cy="33.6" rx="3.4" ry="2.5" fill="#7A4258"/><path d="M32 36v2.4M29 40c1.5 1.2 4.5 1.2 6 0" stroke="#7A4258" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="40.5" cy="27" r="2.3" fill="#4D2F3D"/><circle cx="24.2" cy="26.3" r=".75" fill="#fff"/><circle cx="41.2" cy="26.3" r=".75" fill="#fff"/><ellipse cx="18" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="46" cy="35" rx="3.6" ry="2.3" fill="#F48FAD" opacity=".65"/><ellipse cx="17" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><ellipse cx="47" cy="48.5" rx="7" ry="4.6" fill="#EFB0C0"/><path d="M13.5 48.5h1M17 47.5v1M20.5 48.5h-1M43.5 48.5h1M47 47.5v1M50.5 48.5h-1" stroke="#D88CA3" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
   var TACHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   var ANILLO = 314.16;
@@ -1229,7 +1277,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     arrastre = { row:row, li:row.parentNode, x:ev.clientX, y:ev.clientY, dx:0, on:false, pid:ev.pointerId };
   }
   function moverArrastre(ev){
-    if (!arrastre || ev.pointerId !== arrastre.pid) return;
+    if (!arrastre || mover || ev.pointerId !== arrastre.pid) return;
     var dx = ev.clientX - arrastre.x, dy = ev.clientY - arrastre.y;
     if (!arrastre.on){
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ arrastre = null; return; }
@@ -1275,7 +1323,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   function pintarTema(){
     var d = esOscuro(), txt = d ? "Cambiar a modo diurno" : "Cambiar a modo nocturno";
     $("tema").setAttribute("aria-label", txt); $("tema").title = txt;
-    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#1F1A19" : "#FBF6F2"); });
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#221A1F" : "#FFF6F8"); });
   }
   $("tema").addEventListener("click", function(){
     var nuevo = esOscuro() ? "light" : "dark";
@@ -1307,20 +1355,36 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     if (v){ window.scrollBy(0, v); marcarDestino(); }
     requestAnimationFrame(autoDesplazar);
   }
+  /* Mantener presionada la tarjeta un momento la "levanta"; si el dedo se mueve antes, es deslizar o bajar la pantalla */
+  var presion = null;
+  function cancelarPresion(){ if (presion){ clearTimeout(presion.t); presion.li.classList.remove("presionando"); presion = null; } }
   $("pendientes").addEventListener("pointerdown", function(ev){
-    var g = ev.target.closest(".grip"); if (!g || mover) return;
-    ev.preventDefault();
-    var li = g.closest(".item"), r = li.getBoundingClientRect(), fan = li.cloneNode(true);
+    if (mover || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+    var row = ev.target.closest(".row"); if (!row || ev.target.closest(".check,.del")) return;
+    cancelarPresion();
+    var li = row.closest(".item"); li.classList.add("presionando");
+    presion = { li:li, row:row, x:ev.clientX, y:ev.clientY, pid:ev.pointerId, t:setTimeout(function(){ empezarMover(ev.pointerId); }, 380) };
+  });
+  function empezarMover(pid){
+    if (!presion || presion.pid !== pid) return;
+    var pr = presion; presion = null; pr.li.classList.remove("presionando");
+    if (arrastre && arrastre.on) return;          // ya estaba deslizando para quitar
+    arrastre = null;
+    var li = pr.li, r = li.getBoundingClientRect(), fan = li.cloneNode(true);
     fan.classList.add("fantasma"); fan.setAttribute("aria-hidden", "true");
     fan.style.left = r.left + "px"; fan.style.top = r.top + "px"; fan.style.width = r.width + "px";
     document.body.appendChild(fan); li.classList.add("arrastrando"); document.body.classList.add("moviendo");
-    mover = { id:li.dataset.id, li:li, fan:fan, y0:ev.clientY, x:ev.clientX, y:ev.clientY, origen:li.closest(".seccion"), destino:li.closest(".seccion"), pid:ev.pointerId };
-    try { g.setPointerCapture(ev.pointerId); } catch(e) {}
-    try { navigator.vibrate && navigator.vibrate(10); } catch(e) {}
+    mover = { id:li.dataset.id, li:li, fan:fan, y0:pr.y, x:pr.x, y:pr.y, origen:li.closest(".seccion"), destino:li.closest(".seccion"), pid:pid };
+    try { pr.row.setPointerCapture(pid); } catch(e) {}
+    try { navigator.vibrate && navigator.vibrate(12); } catch(e) {}
     fan.style.transform = "scale(1.03) rotate(-1deg)";
     requestAnimationFrame(autoDesplazar);
-  });
+  }
+  /* Mientras se arrastra, la pantalla no se desplaza con el dedo */
+  document.addEventListener("touchmove", function(e){ if (mover) e.preventDefault(); }, { passive:false });
+  $("pendientes").addEventListener("contextmenu", function(e){ if (presion || mover) e.preventDefault(); });
   $("pendientes").addEventListener("pointermove", function(ev){
+    if (presion && presion.pid === ev.pointerId && Math.abs(ev.clientX - presion.x) + Math.abs(ev.clientY - presion.y) > 9) cancelarPresion();
     if (!mover || ev.pointerId !== mover.pid) return;
     ev.preventDefault();
     mover.x = ev.clientX; mover.y = ev.clientY;
@@ -1328,6 +1392,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     marcarDestino();
   });
   function soltar(ev){
+    if (presion && presion.pid === ev.pointerId) cancelarPresion();
     if (!mover || ev.pointerId !== mover.pid) return;
     var m = mover; mover = null;
     m.fan.remove(); m.li.classList.remove("arrastrando"); document.body.classList.remove("moviendo");
@@ -1695,6 +1760,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   var panelActs = {};
   function abrirPanel(html, acts){
     var pi = $("panelIn"), yaAbierto = hojasAbiertas.indexOf("panel") >= 0;
+    if (yaAbierto && panelActs.alCerrar) panelActs.alCerrar();
     pi.innerHTML = html; panelActs = acts || {}; pi.scrollTop = 0;
     pi.classList.remove("swap");
     if (yaAbierto){ void pi.offsetWidth; pi.classList.add("swap"); }
@@ -1702,6 +1768,7 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   }
   function cerrarPanel(desdeHistorial){
     if (hojasAbiertas.indexOf("panel") < 0) return;
+    if (panelActs.alCerrar) panelActs.alCerrar();   // p. ej. guarda el borrador de una receta a medio escribir
     panelActs = {}; cerrarHoja("panel", desdeHistorial);
   }
   /* Botón Atrás: primero cierra la ventana de arriba; si no hay, vuelve de Comidas a Compras */
@@ -1804,7 +1871,8 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
         '" aria-pressed="' + (f === diaSel) + '" aria-label="' + fechaLarga(f) + ', ' + llenas + ' de 4 comidas">' +
         '<span>' + fmt(f, { weekday:"short" }).slice(0, 3) + '</span><b>' + deIso(f).getDate() + '</b><i class="dots" aria-hidden="true">' + dots + '</i></button>';
     }
-    h += '</div></div><div class="day-head"><h2>' + fechaLarga(diaSel) + '</h2>' + (diaSel === hoy ? '<span class="badge">Hoy</span>' : '') + '</div><div class="meals">';
+    h += '</div></div><div class="day-head"><h2>' + fechaLarga(diaSel) + '</h2>' + (diaSel === hoy ? '<span class="badge">Hoy</span>' : '') +
+      '<span class="kw kw-naranja dh-naranja" aria-hidden="true">' + NARANJA + '</span><span class="kw kw-fresa dh-fresa" aria-hidden="true">' + FRESA + '</span></div><div class="meals">';
     /* La comida que toca ahora se resalta (solo en el día de hoy) */
     var hora = new Date().getHours(), ahora = "";
     if (diaSel === hoy) ahora = hora >= 5 && hora < 11 ? "desayuno" : hora >= 11 && hora < 15 ? "almuerzo" : hora >= 15 && hora < 18 ? "tarde" : hora >= 18 && hora < 23 ? "cena" : "";
@@ -1907,13 +1975,19 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
       return '<button type="button" class="fchip" data-f="' + m[0] + '" aria-pressed="' + (m[0] === recFiltro) + '">' + m[1] + '</button>';
     }).join("");
     var q = norm($("recBuscar").value), todas = docsDe("receta");
+    $("recCuenta").textContent = todas.length + (todas.length === 1 ? " receta guardada" : " recetas guardadas");
+    var bor = leerBorrador();
+    $("recBorrador").innerHTML = bor && bor.r ? '<button type="button" class="borrador bor-card" id="seguirBorrador"><span>📝 Tienes una receta sin terminar: <b>' +
+      esc((bor.r.name || "").trim() || "Nueva receta") + '</b></span><span class="bor-ir">Continuar</span></button>' : "";
     var rs = todas.filter(function(d){ return (!recFiltro || d.data.meal === recFiltro) && coincide(d.data, q); });
     rs.sort(function(a, b){ return ordenComida(a) - ordenComida(b) || a.data.name.localeCompare(b.data.name, "es"); });
     $("recLista").innerHTML = rs.length ? rs.map(function(d){
       var ir = iconoReceta(d.data);
+      var apR = aportesDe(d.data.ingredients);
       return '<button type="button" class="rcard" data-id="' + esc(d.id) + '">' +
         '<span class="ic" style="background:var(--c-' + ir.cat + ')" aria-hidden="true">' + ir.emoji + '</span>' +
-        '<span class="rc-body"><strong>' + esc(d.data.name) + '</strong><small>' + esc(metaReceta(d.data, true)) + '</small></span>' +
+        '<span class="rc-body"><strong>' + esc(d.data.name) + '</strong>' + (d.data.meal && COMIDA[d.data.meal] ? '<small>' + COMIDA[d.data.meal].n + '</small>' : '') +
+        (apR.length ? '<span class="rc-nut">' + apR.map(function(k){ return '<i title="' + NUT[k].n + '"><b aria-hidden="true">' + NUT[k].e + '</b>' + NUT[k].n + '</i>'; }).join("") + '</span>' : '') + '</span>' +
         '<span class="chev" aria-hidden="true">' + SVG_DER + '</span></button>';
     }).join("") : '<div class="vacio-s">' + (todas.length ? "No hay recetas que coincidan." : "Aún no tienes recetas. Toca “Nueva” para crear la primera.") + '</div>';
   }
@@ -1921,15 +1995,21 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
   $("recFiltros").addEventListener("click", function(ev){ var b = ev.target.closest(".fchip"); if (!b || b.dataset.f === recFiltro) return; recFiltro = b.dataset.f; renderRecetas(); animar($("recLista"), "anim-fade"); });
   $("recLista").addEventListener("click", function(ev){ var b = ev.target.closest(".rcard"); if (b) abrirReceta(b.dataset.id); });
   $("recNueva").addEventListener("click", function(){ editarReceta(null); });
+  $("recBorrador").addEventListener("click", function(){
+    var bor = leerBorrador(); if (!bor) return;
+    editarReceta(bor.clave === "nueva" || !recetaPorId(bor.clave) ? null : bor.clave);
+  });
 
+  var SVG_CAMBIAR = '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
+  var SVG_QUITAR = '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg>';
+  var SVG_EDITAR = '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
+  var SVG_BORRAR = '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   function abrirReceta(id, ctx){
     var d = recetaPorId(id); if (!d){ cerrarPanel(); return; }
     var r = d.data, ir = iconoReceta(r), ings = r.ingredients || [], pasos = r.steps || [], tags = [], ap = aportesDe(ings);
     if (r.meal && COMIDA[r.meal]) tags.push(COMIDA[r.meal].n);
     var html = '<div class="pn-head"><span class="ic xl" style="background:var(--c-' + ir.cat + ')" aria-hidden="true">' + ir.emoji + '</span>' +
       '<div><h2>' + esc(r.name) + '</h2><div class="tags">' + tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div></div></div>';
-    if (ctx) html += '<div class="slotbar"><span>En el menú: ' + COMIDA[ctx.k].n + ' · ' + fmt(ctx.f, { weekday:"short", day:"numeric", month:"short" }) + '</span>' +
-      '<button type="button" data-act="cambiar">Cambiar</button><button type="button" data-act="quitarSlot">Quitar</button></div>';
     html += '<h3 class="h3">Ingredientes</h3>';
     if (ings.length){
       /* Agregar a Compras solo se ofrece al abrir la receta desde el Menú */
@@ -1943,7 +2023,10 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     html += '<h3 class="h3">Preparación</h3>' + (pasos.length ? '<ol class="pasos">' + pasos.map(function(p){ return '<li><p>' + esc(p) + '</p></li>'; }).join("") + '</ol>' : '<p>Aún no hay pasos escritos.</p>');
     if (r.notes) html += '<div class="nota-box">💡 ' + esc(r.notes) + '</div>';
     if (/^https?:\/\//i.test(r.link || "")) html += '<a class="ghost" href="' + esc(r.link) + '" target="_blank" rel="noopener">▶ Ver el video de la receta</a>';
-    html += '<div class="pn-actions"><button type="button" class="ghost" data-act="editar">✏️ Editar</button><button type="button" class="ghost danger" data-act="borrar">🗑️ Borrar</button></div>' +
+    /* Desde el Menú: cambiar o quitar la receta de esa comida (la receta guardada no se borra aquí) */
+    html += (ctx ? '<div class="pn-actions tres"><button type="button" class="ghost" data-act="cambiar">' + SVG_CAMBIAR + 'Cambiar</button>' +
+        '<button type="button" class="ghost" data-act="quitarSlot">' + SVG_QUITAR + 'Quitar</button><button type="button" class="ghost" data-act="editar">' + SVG_EDITAR + 'Editar</button></div>'
+      : '<div class="pn-actions"><button type="button" class="ghost" data-act="editar">' + SVG_EDITAR + 'Editar</button><button type="button" class="ghost danger" data-act="borrar">' + SVG_BORRAR + 'Borrar</button></div>') +
       '<button type="button" class="linkbtn" data-act="cerrar">Cerrar</button>';
     abrirPanel(html, {
       onchange: function(){
@@ -2007,11 +2090,27 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
     return '<div class="paso-row"><textarea class="inp in-p" rows="2" maxlength="400" placeholder="Describe este paso" aria-label="Paso">' + esc(t || "") + '</textarea>' +
       '<button type="button" class="del" data-act="quitarFila" aria-label="Quitar paso">' + EQUIS + '</button></div>';
   }
+  /* Borrador: lo que escribes en una receta se guarda hasta que tocas Guardar receta o Cancelar */
+  var BORRADOR_KEY = "mi-canastita-borrador";
+  function leerBorrador(){ try { return JSON.parse(localStorage.getItem(BORRADOR_KEY) || "null"); } catch(e) { return null; } }
+  function guardarBorrador(b){ try { localStorage.setItem(BORRADOR_KEY, JSON.stringify(b)); } catch(e) {} }
+  function borrarBorrador(){ try { localStorage.removeItem(BORRADOR_KEY); } catch(e) {} }
   function editarReceta(id){
-    var d = id ? recetaPorId(id) : null;
-    var r = d ? d.data : { name:"", meal:"", ingredients:[], steps:[], notes:"", link:"" };
-    var mealSel = r.meal || "";
+    var d = id ? recetaPorId(id) : null, clave = d ? d.id : "nueva", bor = leerBorrador();
+    var conBorrador = !!(bor && bor.clave === clave && bor.r);
+    var r = conBorrador ? bor.r : (d ? d.data : { name:"", meal:"", ingredients:[], steps:[], notes:"", link:"" });
+    var mealSel = r.meal || "", terminado = false;
+    function capturar(){
+      return { clave:clave, r:{ name:$("reNombre").value, meal:mealSel, icon:r.icon,
+        ingredients:Array.prototype.map.call($("reIngs").querySelectorAll(".ing-row"), function(row){
+          return { name:row.querySelector(".in-n").value, qty:parseFloat(row.dataset.q) || 1, unit:row.dataset.u || "u" };
+        }).filter(function(g){ return g.name.trim(); }),
+        steps:Array.prototype.map.call($("rePasos").querySelectorAll(".in-p"), function(x){ return x.value; }).filter(function(t){ return t.trim(); }),
+        notes:$("reNotas").value, link:$("reLink").value } };
+    }
+    function anotar(){ if (!terminado && $("reNombre")) guardarBorrador(capturar()); }
     var html = '<h2>' + (d ? "Editar receta" : "Nueva receta") + '</h2>' +
+      (conBorrador ? '<div class="borrador"><span>📝 Seguimos con lo que estabas escribiendo</span><button type="button" data-act="descartar">Empezar de nuevo</button></div>' : '') +
       '<div><label class="lbl" for="reNombre">Nombre</label><input id="reNombre" class="inp" maxlength="60" placeholder="Ej. Puré de zapallo con pollo" value="' + esc(r.name) + '"></div>' +
       '<div><span class="lbl">Comida sugerida</span><div class="fchips wrapc" id="reMeal">' +
         [["", "Cualquiera"]].concat(COMIDAS.map(function(c){ return [c.k, c.n]; })).map(function(m){
@@ -2032,20 +2131,25 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
       meal: function(b){
         mealSel = b.dataset.m;
         Array.prototype.forEach.call($("reMeal").children, function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+        anotar();
       },
+      alCerrar: function(){ anotar(); if (!terminado) setTimeout(renderRecetas, 0); },
+      onchange: anotar,
+      descartar: function(){ terminado = true; borrarBorrador(); editarReceta(id); },
       masIng: function(){ $("reIngs").insertAdjacentHTML("beforeend", filaIng()); var xs = $("reIngs").querySelectorAll(".in-n"); xs[xs.length - 1].focus(); },
       masPaso: function(){ $("rePasos").insertAdjacentHTML("beforeend", filaPaso("")); var xs = $("rePasos").querySelectorAll(".in-p"); xs[xs.length - 1].focus(); },
       quitarFila: function(b){
         var row = b.closest(".ing-row,.paso-row"), cont = row.parentNode; row.remove();
         if (!cont.children.length) cont.insertAdjacentHTML("beforeend", cont.id === "reIngs" ? filaIng() : filaPaso(""));
-        pintarNutriEditor();
+        pintarNutriEditor(); anotar();
       },
       cant: function(b){
         var row = b.closest(".ing-row"), nm = row.querySelector(".in-n").value.trim();
         abrirCantidad({ titulo:"Cantidad y medida", sub:nm || "Ingrediente", q:parseFloat(row.dataset.q) || 1, u:row.dataset.u || "u",
-          listo:function(q, u){ row.dataset.ut = "1"; ponerCantFila(row, q, u); } });
+          listo:function(q, u){ row.dataset.ut = "1"; ponerCantFila(row, q, u); anotar(); } });
       },
       oninput: function(e){
+        anotar();
         if (!e.target.classList.contains("in-n")) return;
         pintarNutriEditor();
         var row = e.target.closest(".ing-row"); if (row.dataset.ut) return;
@@ -2064,9 +2168,10 @@ svg.ico{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex
         var data = { name:cap(nombre), meal:mealSel, ingredients:ings, nutrientes:aportesDe(ings), steps:pasos, notes:$("reNotas").value.trim(), link:link };
         if (d && r.icon && norm(r.name) === norm(data.name)) data.icon = r.icon;
         var nid = d ? d.id : "r-" + uid();
+        terminado = true; borrarBorrador();
         ponerDoc("receta", nid, data); cambioComidas(); aviso("Receta guardada"); abrirReceta(nid);
       },
-      cancelar: function(){ if (d) abrirReceta(d.id); else cerrarPanel(); }
+      cancelar: function(){ terminado = true; borrarBorrador(); renderComidas(); if (d) abrirReceta(d.id); else cerrarPanel(); }
     });
     pintarNutriEditor();
   }

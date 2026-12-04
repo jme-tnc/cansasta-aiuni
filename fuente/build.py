@@ -7,25 +7,25 @@ OUT = ROOT.parent                          # la app se genera en la raíz del re
 (OUT / "icons").mkdir(parents=True, exist_ok=True)
 
 BASKET = """
-<path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#D9A88C" stroke-width="24" stroke-linecap="round"/>
+<path d="M150 262 C150 120 362 120 362 262" fill="none" stroke="#EBA3B5" stroke-width="24" stroke-linecap="round"/>
 <circle cx="198" cy="252" r="44" fill="#CFDCC6"/>
 <circle cx="306" cy="246" r="48" fill="#F0DCA6"/>
 <path d="M300 200 q16 -26 40 -22 q-10 26 -40 22z" fill="#A9C29C"/>
 <path d="M118 300 L394 300 L362 424 Q357 442 338 442 L174 442 Q155 442 150 424 Z" fill="#FFF3E6"/>
-<g stroke="#E6C3AB" stroke-width="10" stroke-linecap="round">
+<g stroke="#F5C6D1" stroke-width="10" stroke-linecap="round">
 <line x1="138" y1="340" x2="374" y2="340"/><line x1="148" y1="380" x2="364" y2="380"/><line x1="160" y1="418" x2="352" y2="418"/>
 <line x1="200" y1="306" x2="208" y2="436"/><line x1="256" y1="306" x2="256" y2="436"/><line x1="312" y1="306" x2="304" y2="436"/>
 </g>
-<rect x="96" y="268" width="320" height="50" rx="25" fill="#D9A88C"/>
+<rect x="96" y="268" width="320" height="50" rx="25" fill="#EBA3B5"/>
 <g transform="translate(256 150)">
-<path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#D99A93"/>
-<path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#D99A93"/>
-<path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#C7857E"/>
-<circle r="15" fill="#EBC0B8"/>
+<path d="M0 0 C-30 -40 -78 -30 -70 6 C-64 34 -24 22 0 0Z" fill="#F28FAD"/>
+<path d="M0 0 C30 -40 78 -30 70 6 C64 34 24 22 0 0Z" fill="#F28FAD"/>
+<path d="M-6 6 L-30 58 L-12 52 L-2 66 Z M6 6 L30 58 L12 52 L2 66 Z" fill="#E2789A"/>
+<circle r="15" fill="#F9B9CB"/>
 </g>"""
 
 GRAD = ('<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#F0D2CB"/><stop offset="1" stop-color="#E6D6C8"/></linearGradient></defs>')
+        '<stop offset="0" stop-color="#FAD0DC"/><stop offset="1" stop-color="#FDE6EE"/></linearGradient></defs>')
 # La canastita del ícono lleva un cuerpo durazno (no blanco) para que nada se lea como "marco"
 CANASTA = BASKET.replace('fill="#FFF3E6"', 'fill="#F8E8DA"')
 
@@ -70,8 +70,8 @@ manifest = {
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#FBF6F2",
-    "theme_color": "#FBF6F2",
+    "background_color": "#FFF6F8",
+    "theme_color": "#FFF6F8",
     "icons": [
         {"src": "icons/app-adaptable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
         {"src": "icons/app-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
@@ -82,7 +82,7 @@ manifest = {
 (OUT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 SW = """// Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v13';
+const CACHE = 'canastita-v14';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/app-192.png', './icons/app-512.png',
              './icons/app-adaptable-192.png', './icons/app-adaptable-512.png', './icons/app-apple-180.png', './icons/app-icono.svg'];
 
@@ -131,8 +131,8 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=0.9, viewport-fit=cover">
 <title>Mi Canastita</title>
 <meta name="description" content="Lista de compras simple con íconos que cambian según el producto.">
-<meta name="theme-color" content="#FBF6F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1F1A19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221A1F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app-icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/app-apple-180.png">
