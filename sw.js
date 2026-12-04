@@ -1,5 +1,5 @@
 // Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v11';
+const CACHE = 'canastita-v13';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/app-192.png', './icons/app-512.png',
              './icons/app-adaptable-192.png', './icons/app-adaptable-512.png', './icons/app-apple-180.png', './icons/app-icono.svg'];
 
@@ -15,10 +15,15 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.endsWith('/version.json')) return;   // siempre directo del servidor
   if (req.mode === 'navigate') {
-    // Siempre pide la versión más nueva al servidor (sin la caché del navegador) para que las mejoras lleguen al abrir la app
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const c = r.clone(); if (r.ok) caches.open(CACHE).then(x => x.put('./index.html', c)); return r; })
-      .catch(() => caches.match('./index.html')));
+    // Abre al instante con la copia guardada y la renueva en segundo plano para la próxima vez
+    const red = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+      .then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); } return r; });
+    e.respondWith(caches.match('./index.html').then(hit => {
+      if (hit) { e.waitUntil(red.catch(() => {})); return hit; }
+      return red.catch(() => caches.match('./index.html'));
+    }));
     return;
   }
   if (url.origin === location.origin || url.host.endsWith('fonts.googleapis.com') || url.host.endsWith('fonts.gstatic.com')) {

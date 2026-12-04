@@ -8,7 +8,8 @@ Lista de compras en tonos pastel, hecha para usar desde el celular como app (PWA
 - 📶 Funciona sin internet; los cambios se envían solos cuando vuelve la conexión.
 - 🍼 Pestaña **Comidas de la bebé**:
   - 🗓️ Menú semanal con fechas y 4 comidas al día (desayuno, almuerzo, media tarde y cena).
-  - 📖 Recetario con ingredientes, pasos, notas y enlace al video; un toque manda los ingredientes a Compras.
+  - 📖 Recetario con ingredientes, pasos, notas, enlace al video y aportes nutritivos calculados según los ingredientes.
+  - 🛒 Desde el menú, un toque manda los ingredientes de la receta a Compras.
 - 🌙 Modo día y modo noche.
 
 **App:** https://jme-tnc.github.io/cansasta-aiuni/
