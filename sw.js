@@ -1,7 +1,7 @@
 // Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v17';
-const APP = ['./', './index.html', './manifest.webmanifest', './icons/app-192.png', './icons/app-512.png',
-             './icons/app-adaptable-192.png', './icons/app-adaptable-512.png', './icons/app-apple-180.png', './icons/app-icono.svg'];
+const CACHE = 'canastita-v18';
+const APP = ['./', './index.html', './manifest.webmanifest', './icons/osita-192.png', './icons/osita-512.png',
+             './icons/osita-adaptable-192.png', './icons/osita-adaptable-512.png', './icons/osita-apple-180.png', './icons/osita-icono.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting()));

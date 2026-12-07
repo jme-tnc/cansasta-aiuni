@@ -29,31 +29,72 @@ GRAD = ('<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
 # La canastita del ícono lleva un cuerpo durazno (no blanco) para que nada se lea como "marco"
 CANASTA = BASKET.replace('fill="#FFF3E6"', 'fill="#F8E8DA"')
 
-def icono_adaptable(escala):
-    """Para el celular (maskable): fondo degradado a sangre completa, sin bordes ni blancos.
-    El celular le pone su forma (círculo, gota, cuadrado) y la canastita queda dentro de la zona segura."""
-    t = f'translate({256*(1-escala)} {256*(1-escala)-18*escala}) scale({escala})'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{GRAD}<rect width="512" height="512" fill="url(#g)"/><g transform="{t}">{CANASTA}</g></svg>'
+# Ícono de la app: osita rosada asomándose de su canastita con una fresa con carita, a sangre completa
+FONDO = '''<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9E4"/><stop offset=".55" stop-color="#FCE3EC"/><stop offset="1" stop-color="#FFEBDF"/></linearGradient>
+<radialGradient id="luz" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="cesta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B3C5"/><stop offset="1" stop-color="#EE9DB4"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#fondo)"/>
+<rect width="512" height="512" fill="url(#luz)"/>
+<g fill="#FFFFFF" opacity=".75">
+<path d="M78 112c0-10 14-14 18-4 4-10 18-6 18 4 0 12-18 20-18 20s-18-8-18-20z"/>
+<path d="M410 92c0-8 11-11 14-3 3-8 14-5 14 3 0 9-14 16-14 16s-14-7-14-16z"/>
+<path d="M436 210l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+<path d="M70 236l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+</g>'''
+FIGURA = '''
+<!-- Osita -->
+<g transform="translate(222 214)">
+<circle cx="-62" cy="-66" r="34" fill="#F2A9BC"/><circle cx="-62" cy="-66" r="18" fill="#FFE3EA"/>
+<circle cx="62" cy="-66" r="34" fill="#F2A9BC"/><circle cx="62" cy="-66" r="18" fill="#FFE3EA"/>
+<ellipse cx="0" cy="0" rx="98" ry="90" fill="#F6BACA"/>
+<ellipse cx="0" cy="30" rx="44" ry="33" fill="#FFF1F4"/>
+<ellipse cx="0" cy="16" rx="14" ry="10" fill="#7A4258"/>
+<path d="M0 26v10M-12 42c6 6 18 6 24 0" stroke="#7A4258" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="-38" cy="-8" r="10" fill="#4D2F3D"/><circle cx="38" cy="-8" r="10" fill="#4D2F3D"/>
+<circle cx="-34" cy="-12" r="3.5" fill="#fff"/><circle cx="42" cy="-12" r="3.5" fill="#fff"/>
+<ellipse cx="-62" cy="24" rx="15" ry="9" fill="#F48FAD" opacity=".7"/><ellipse cx="62" cy="24" rx="15" ry="9" fill="#F48FAD" opacity=".7"/>
+<!-- moño -->
+<g transform="translate(-74 -96) rotate(-18)"><path d="M0 0C-12-22-40-20-38 2-36 22-12 16 0 0Z" fill="#F07CA0"/><path d="M0 0C12-22 40-20 38 2 36 22 12 16 0 0Z" fill="#F07CA0"/><circle r="9" fill="#E2628B"/></g>
+</g>
+<!-- Fresa con carita -->
+<g transform="translate(350 222) rotate(12)">
+<path d="M0 66C-38 50-60 20-60-8c0-24 20-38 38-34 8 2 15 6 22 10 7-4 14-8 22-10 18-4 38 10 38 34 0 28-22 58-60 74z" fill="#F7849F"/>
+<path d="M-36-38c12 4 24 10 36 14 12-4 24-10 36-14-4 16-18 24-36 24s-32-8-36-24z" fill="#9FD8AC"/>
+<g fill="#FFE1E9"><ellipse cx="-38" cy="4" rx="3" ry="5"/><ellipse cx="38" cy="4" rx="3" ry="5"/><ellipse cx="-24" cy="40" rx="3" ry="5"/><ellipse cx="24" cy="40" rx="3" ry="5"/><ellipse cx="0" cy="54" rx="3" ry="5"/></g>
+<circle cx="-15" cy="10" r="6" fill="#5A2E43"/><circle cx="15" cy="10" r="6" fill="#5A2E43"/>
+<circle cx="-13" cy="8" r="2" fill="#fff"/><circle cx="17" cy="8" r="2" fill="#fff"/>
+<path d="M-7 22c4 5 10 5 14 0" stroke="#5A2E43" stroke-width="4" stroke-linecap="round" fill="none"/>
+<ellipse cx="-30" cy="22" rx="8" ry="5" fill="#E85D86" opacity=".5"/><ellipse cx="30" cy="22" rx="8" ry="5" fill="#E85D86" opacity=".5"/>
+</g>
+<!-- Canastita (sin contornos) -->
+<path d="M92 300h328l-30 128c-4 18-18 30-36 30H158c-18 0-32-12-36-30z" fill="url(#cesta)"/>
+<g fill="#FBD3DE"><rect x="112" y="340" width="288" height="12" rx="6"/><rect x="124" y="384" width="264" height="12" rx="6"/><rect x="138" y="426" width="236" height="10" rx="5"/></g>
+<rect x="74" y="282" width="364" height="44" rx="22" fill="#F48FAD"/>
+<rect x="96" y="290" width="150" height="10" rx="5" fill="#FFFFFF" opacity=".45"/>
+<!-- corazón en la canasta -->
+<path d="M256 412c-20-14-34-26-34-42 0-12 9-20 19-20 7 0 12 4 15 9 3-5 8-9 15-9 10 0 19 8 19 20 0 16-14 28-34 42z" fill="#FFFFFF" opacity=".9"/>'''
+def icono(escala):
+    t = f'translate({256*(1-escala)} {256*(1-escala)+12*escala}) scale({escala})'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{FONDO}<g transform="{t}">{FIGURA}</g></svg>'
 
-def icono_redondo(escala=0.86):
-    """Para pantallas de carga y navegador (any): círculo degradado con la canastita, esquinas transparentes."""
-    t = f'translate({256*(1-escala)} {256*(1-escala)-18*escala}) scale({escala})'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{GRAD}<circle cx="256" cy="256" r="256" fill="url(#g)"/><g transform="{t}">{CANASTA}</g></svg>'
 
 # Se quitan los íconos viejos: con nombres nuevos el celular no puede reutilizar los anteriores
-for viejo in ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "maskable-512.png", "favicon.svg"]:
+for viejo in ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "maskable-512.png", "favicon.svg", "app-192.png", "app-512.png",
+              "app-adaptable-192.png", "app-adaptable-512.png", "app-apple-180.png", "app-icono.svg"]:
     (OUT / "icons" / viejo).unlink(missing_ok=True)
-(OUT / "icons" / "app-icono.svg").write_text(icono_redondo())
+(OUT / "icons" / "osita-icono.svg").write_text(icono(0.86))
 
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page()
     for name, size, svg in [
-        ("app-192.png", 192, icono_redondo()),
-        ("app-512.png", 512, icono_redondo()),
-        ("app-adaptable-192.png", 192, icono_adaptable(0.74)),
-        ("app-adaptable-512.png", 512, icono_adaptable(0.74)),
-        ("app-apple-180.png", 180, icono_adaptable(0.86)),
+        ("osita-192.png", 192, icono(0.90)),
+        ("osita-512.png", 512, icono(0.90)),
+        ("osita-adaptable-192.png", 192, icono(0.80)),
+        ("osita-adaptable-512.png", 512, icono(0.80)),
+        ("osita-apple-180.png", 180, icono(0.90)),
     ]:
         pg.set_viewport_size({"width": size, "height": size})
         pg.set_content(f'<html><body style="margin:0;background:transparent">'
@@ -73,18 +114,18 @@ manifest = {
     "background_color": "#FFFAFB",
     "theme_color": "#FFFAFB",
     "icons": [
-        {"src": "icons/app-adaptable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-        {"src": "icons/app-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-        {"src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-        {"src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icons/osita-adaptable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/osita-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/osita-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icons/osita-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     ],
 }
 (OUT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 SW = """// Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v17';
-const APP = ['./', './index.html', './manifest.webmanifest', './icons/app-192.png', './icons/app-512.png',
-             './icons/app-adaptable-192.png', './icons/app-adaptable-512.png', './icons/app-apple-180.png', './icons/app-icono.svg'];
+const CACHE = 'canastita-v18';
+const APP = ['./', './index.html', './manifest.webmanifest', './icons/osita-192.png', './icons/osita-512.png',
+             './icons/osita-adaptable-192.png', './icons/osita-adaptable-512.png', './icons/osita-apple-180.png', './icons/osita-icono.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
@@ -134,8 +175,8 @@ HEAD = """<!doctype html>
 <meta name="theme-color" content="#FFFAFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#221A1F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/app-icono.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/app-apple-180.png">
+<link rel="icon" href="icons/osita-icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/osita-apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi Canastita">
