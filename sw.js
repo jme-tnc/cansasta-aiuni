@@ -1,5 +1,5 @@
 // Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v19';
+const CACHE = 'canastita-v20';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/osita-192.png', './icons/osita-512.png',
              './icons/osita-adaptable-192.png', './icons/osita-adaptable-512.png', './icons/osita-apple-180.png', './icons/osita-icono.svg'];
 
@@ -16,6 +16,12 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.pathname.endsWith('/version.json')) return;   // siempre directo del servidor
+  if (url.origin === location.origin && (url.pathname.endsWith('.webmanifest') || url.pathname.includes('/icons/'))) {
+    // manifest e íconos: primero del servidor, así el celular siempre instala el ícono correcto
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; })
+      .catch(() => caches.match(req)));
+    return;
+  }
   if (req.mode === 'navigate') {
     // Abre al instante con la copia guardada y la renueva en segundo plano para la próxima vez
     const red = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })

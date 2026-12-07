@@ -81,10 +81,11 @@ def icono(escala):
 
 
 # Se quitan los íconos viejos: con nombres nuevos el celular no puede reutilizar los anteriores
-for viejo in ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "maskable-512.png", "favicon.svg", "app-192.png", "app-512.png",
-              "app-adaptable-192.png", "app-adaptable-512.png", "app-apple-180.png", "app-icono.svg"]:
+# (los nombres app-* se mantienen con el dibujo nuevo: si un celular guardó un manifest viejo, igual encuentra el ícono)
+for viejo in ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "maskable-512.png", "favicon.svg"]:
     (OUT / "icons" / viejo).unlink(missing_ok=True)
 (OUT / "icons" / "osita-icono.svg").write_text(icono(0.86))
+(OUT / "icons" / "app-icono.svg").write_text(icono(0.86))
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -95,6 +96,17 @@ with sync_playwright() as p:
         ("osita-adaptable-192.png", 192, icono(0.80)),
         ("osita-adaptable-512.png", 512, icono(0.80)),
         ("osita-apple-180.png", 180, icono(0.90)),
+        ("osita-96.png", 96, icono(0.90)),
+        ("osita-144.png", 144, icono(0.90)),
+        ("osita-256.png", 256, icono(0.90)),
+        ("osita-384.png", 384, icono(0.90)),
+        ("osita-32.png", 32, icono(1.0)),
+        # copias con los nombres anteriores
+        ("app-192.png", 192, icono(0.90)),
+        ("app-512.png", 512, icono(0.90)),
+        ("app-adaptable-192.png", 192, icono(0.80)),
+        ("app-adaptable-512.png", 512, icono(0.80)),
+        ("app-apple-180.png", 180, icono(0.90)),
     ]:
         pg.set_viewport_size({"width": size, "height": size})
         pg.set_content(f'<html><body style="margin:0;background:transparent">'
@@ -107,6 +119,7 @@ manifest = {
     "short_name": "Mi Canastita",
     "description": "Lista de compras simple con íconos que cambian según el producto.",
     "lang": "es-PE",
+    "id": "./",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
@@ -116,14 +129,18 @@ manifest = {
     "icons": [
         {"src": "icons/osita-adaptable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
         {"src": "icons/osita-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/osita-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any"},
+        {"src": "icons/osita-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any"},
         {"src": "icons/osita-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icons/osita-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any"},
+        {"src": "icons/osita-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any"},
         {"src": "icons/osita-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     ],
 }
 (OUT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 SW = """// Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v19';
+const CACHE = 'canastita-v20';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/osita-192.png', './icons/osita-512.png',
              './icons/osita-adaptable-192.png', './icons/osita-adaptable-512.png', './icons/osita-apple-180.png', './icons/osita-icono.svg'];
 
@@ -140,6 +157,12 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.pathname.endsWith('/version.json')) return;   // siempre directo del servidor
+  if (url.origin === location.origin && (url.pathname.endsWith('.webmanifest') || url.pathname.includes('/icons/'))) {
+    // manifest e íconos: primero del servidor, así el celular siempre instala el ícono correcto
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; })
+      .catch(() => caches.match(req)));
+    return;
+  }
   if (req.mode === 'navigate') {
     // Abre al instante con la copia guardada y la renueva en segundo plano para la próxima vez
     const red = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
@@ -175,6 +198,8 @@ HEAD = """<!doctype html>
 <meta name="theme-color" content="#FFFAFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#221A1F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/osita-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/osita-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="icons/osita-icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/osita-apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
