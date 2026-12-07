@@ -1,5 +1,5 @@
 // Service worker de Mi Canastita: guarda la app para que abra sin internet
-const CACHE = 'canastita-v20';
+const CACHE = 'canastita-v21';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/osita-192.png', './icons/osita-512.png',
              './icons/osita-adaptable-192.png', './icons/osita-adaptable-512.png', './icons/osita-apple-180.png', './icons/osita-icono.svg'];
 
